@@ -1,12 +1,12 @@
 ---
 import { href, siteName } from "../../lib/blog";
-import { sections, type Section } from "../../lib/sections";
+import { pagePath, sections, type Section } from "../../lib/sections";
 import FoldDock from "./FoldDock.astro";
 import ReadingSettings from "./ReadingSettings.astro";
 
 interface Props { current?: Section | null; }
 const { current } = Astro.props;
-const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
+const currentPath = pagePath(Astro.url.pathname);
 ---
 <a class="skip-link" href="#content">跳到正文</a>
 <header class="site-header">
@@ -15,7 +15,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
       <strong>{siteName}</strong><i lang="en">Fold Journal</i>
     </a>
     <div class="header-tools">
-      <a class="search-link" href={href("search/")} aria-label="全站搜索" title="全站搜索">
+      <a class="search-link" href={href("search")} aria-label="全站搜索" title="全站搜索">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
       </a>
       <ReadingSettings />

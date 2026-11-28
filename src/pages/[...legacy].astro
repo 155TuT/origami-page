@@ -8,7 +8,7 @@ export async function getStaticPaths() {
     : []);
   return [
     ...aliases,
-    { params: { legacy: "links" }, props: { to: href("friends/") } },
+    { params: { legacy: "links" }, props: { to: href("friends") } },
   ];
 }
 return Astro.redirect(Astro.props.to, 301);

@@ -17,7 +17,7 @@ export type PublicEntry = {
   cover?: { src: string; alt: string };
 };
 export const siteName = "折间";
-export const tagURL = (name: string) => href("search/") + "?" + new URLSearchParams({ tag: name });
+export const tagURL = (name: string) => href("search") + "?" + new URLSearchParams({ tag: name });
 export const tagAnchor = (name: string) => "tag-" + encodeURIComponent(name);
 const calendar = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
@@ -40,7 +40,7 @@ export function entryKind(entry: Post): PublicEntry["kind"] {
 }
 
 export function postURL(entry: Post) {
-  const slug = encodeURIComponent(entrySlug(entry)) + "/";
+  const slug = encodeURIComponent(entrySlug(entry));
   if (isDraft(entry)) return sectionURL("articles", "draft/" + slug);
   const section = { post: "articles", work: "works", album: "albums" } as const;
   return sectionURL(section[entryKind(entry)], slug);

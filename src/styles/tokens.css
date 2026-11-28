@@ -79,6 +79,7 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --heading-anchor-size: var(--space-6);
   --paper-width: 60vw;
   --paper-inset-fluid: clamp(10px, 2.4vw, 48px);
   --paper-inset: var(--paper-inset-fluid);

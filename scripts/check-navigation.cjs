@@ -262,7 +262,7 @@ async function observeMotion(page) {
   });
 }
 
-const project = "works/fold-journal/";
+const project = "works/fold-journal";
 
 function linkTo(page, path, scope) {
   return page.locator(scope).locator(`a[href="${new URL(path, base).pathname}"]`).first();
@@ -297,7 +297,7 @@ async function checkHistoryAndAnchors(page) {
   const start = await page.locator("#content").evaluate(paper => { paper.scrollTop = 187; return paper.scrollTop; });
   assert.ok(start > 0 && await page.evaluate(() => window.scrollY === 0));
   const before = await page.evaluate(() => history.length);
-  await directTurn(page, linkTo(page, "works/", ".site-nav"));
+  await directTurn(page, linkTo(page, "works", ".site-nav"));
   const index = { path: new URL(page.url()).pathname, title: await page.title() };
   assert.equal(await page.evaluate(() => history.length), before + 1);
   assert.equal(await paperTop(page), 0);
@@ -313,8 +313,7 @@ async function checkHistoryAndAnchors(page) {
   assert.ok([200, 304].includes(reload.status()), "refresh must serve the project detail");
   await page.waitForFunction(top => Math.abs(document.getElementById("content").scrollTop - top) <= 2, reloadTop);
   await observeMotion(page);
-  const anchors = page.locator('.sheet-content a[href^="#"]:not([href="#content"])');
-  const anchor = anchors.last();
+  const anchor = page.getByRole("navigation", { name: "本篇目录" }).getByRole("link").last();
   await anchor.scrollIntoViewIfNeeded();
   const beforeHash = await paperTop(page);
   const target = await anchor.getAttribute("href");
@@ -332,15 +331,74 @@ async function checkHistoryAndAnchors(page) {
   await observeMotion(page);
 }
 
+async function checkArticleHeadings(page) {
+  const article = new URL("archives/regex", base);
+  const toc = page.getByRole("navigation", { name: "本篇目录" });
+  const active = toc.locator('a[aria-current="location"]');
+  const current = async id => {
+    await toc.locator(`a[aria-current="location"][href="#${encodeURIComponent(id)}"]`).waitFor({ state: "attached" });
+    assert.equal(await active.count(), 1);
+  };
+  const scrollTo = id => page.locator(`[id="${id}"]`).evaluate(heading => heading.scrollIntoView({ block: "start" }));
+  const historySize = () => page.evaluate(() => history.length);
+
+  await page.goto(article.href);
+  await page.evaluate(() => document.fonts.ready);
+  await current("基础");
+  const originalHistory = await historySize();
+  await scrollTo("对比-1");
+  await current("对比-1");
+  await scrollTo("基本组成");
+  await current("基本语法");
+  assert.equal(page.url(), article.href);
+  assert.equal(await historySize(), originalHistory);
+
+  const heading = page.locator("h4#基本组成");
+  const anchor = page.getByRole("link", { name: "链接到「基本组成」", exact: true });
+  await page.mouse.move(0, 0);
+  assert.equal(await anchor.evaluate(node => getComputedStyle(node).opacity), "0");
+  await heading.hover();
+  assert.equal(await anchor.evaluate(node => getComputedStyle(node).opacity), "1");
+  const headingBox = await heading.boundingBox(), linkBox = await anchor.boundingBox();
+  assert.ok(linkBox.x + linkBox.width <= headingBox.x + 1, "place the permalink left of its heading");
+  await anchor.click();
+  const shared = new URL("#基本组成", article);
+  await page.waitForURL(shared.href);
+  await current("基本语法");
+  const linkedHistory = await historySize();
+  await page.locator("#content").evaluate(paper => { paper.scrollTop = paper.scrollHeight; });
+  await current("场景");
+  assert.equal(page.url(), shared.href);
+  assert.equal(await historySize(), linkedHistory);
+
+  await toc.getByRole("link", { name: "历史", exact: true }).click();
+  await page.waitForURL(new URL("#历史", article).href);
+  await current("历史");
+  await page.goBack();
+  await page.waitForURL(shared.href);
+  await current("场景");
+  await page.goForward();
+  await current("历史");
+  const bookmark = new URL("?via=bookmark#对比-1", article);
+  await page.goto(bookmark.href);
+  assert.equal(page.url(), bookmark.href);
+  await current("对比-1");
+  await linkTo(page, "archives", ".site-nav").click();
+  await page.waitForURL(new URL("archives", base).href);
+  await page.goBack();
+  await page.waitForURL(bookmark.href);
+  await current("对比-1");
+}
+
 async function checkAuxiliaryPages(page) {
-  const searchURL = new URL("search/", base);
+  const searchURL = new URL("search", base);
   const projectTag = await page.locator("article .tag-list a").first().getAttribute("href");
   assert.equal(new URL(projectTag, base).pathname, searchURL.pathname);
   assert.ok(new URL(projectTag, base).searchParams.get("tag"));
   await directTurn(page, page.locator("article .tag-list a").first());
   await linkTo(page, project, "[data-results]").waitFor({state: "visible"});
-  await directTurn(page, linkTo(page, "works/", ".site-nav"));
-  await directTurn(page, linkTo(page, "search/", ".site-header"));
+  await directTurn(page, linkTo(page, "works", ".site-nav"));
+  await directTurn(page, linkTo(page, "search", ".site-header"));
   await checkDocks(page);
   assert.equal(await page.locator("main [data-entry-url]").count(), 0, "the idle search only contains tags");
   await directTurn(page, page.locator(`.sheet-content a[href="${projectTag}"]`).first());
@@ -348,14 +406,14 @@ async function checkAuxiliaryPages(page) {
   await checkDocks(page);
   await directTurn(page, linkTo(page, project, ".sheet-content"));
   await checkDocks(page, "works", "location");
-  await directTurn(page, linkTo(page, "friends/", ".paper-footer"));
+  await directTurn(page, linkTo(page, "friends", ".paper-footer"));
   await checkDocks(page);
   await directTurn(page, linkTo(page, project, ".paper-footer"));
   await checkDocks(page, "works", "location");
-  const search = linkTo(page, "search/", ".site-header");
+  const search = linkTo(page, "search", ".site-header");
   await search.focus();
   await page.keyboard.press("Enter");
-  await page.waitForURL(new URL("search/", base).href);
+  await page.waitForURL(new URL("search", base).href);
   await page.waitForFunction(() => document.activeElement === document.querySelector("main#content"));
   await checkDocks(page);
   await page.keyboard.press("Tab");
@@ -385,7 +443,7 @@ async function checkAuxiliaryPages(page) {
   await input.press("Enter");
   await page.waitForFunction(() => document.querySelector('[role="status"]')?.textContent === "没有找到相关内容");
   assert.equal(await page.locator("[data-results] [data-entry-url]").count(), 0);
-  await linkTo(page, "search/", "[data-reset]").click();
+  await linkTo(page, "search", "[data-reset]").click();
   await page.waitForURL(searchURL.href);
   assert.equal(await page.locator("[data-entry-url]").count(), 0);
 }
@@ -399,8 +457,8 @@ async function checkPublicBoundary(page) {
   }, await feed.text());
   assert.ok(items.includes(new URL(project, base).pathname));
   assert.ok(!items.some(path => path.includes("/draft/")));
-  for (const privatePath of ["tags/", "tags/C/", "archives/draft/", "archives/draft/wind-in-the-folds/", "archives/wind-in-the-folds/",
-    "posts/wind-in-the-folds/", "archives/categories/折纸手记/", "categories/折纸手记/"]) {
+  for (const privatePath of ["tags", "tags/C", "archives/draft", "archives/draft/wind-in-the-folds", "archives/wind-in-the-folds",
+    "posts/wind-in-the-folds", "archives/categories/折纸手记", "categories/折纸手记"]) {
     assert.equal((await page.request.get(new URL(privatePath, base).href)).status(), 404, privatePath);
   }
 }
@@ -431,10 +489,10 @@ async function run() {
     await checkDocks(page, "home", "page");
     await checkLayout(page);
     const backdrop = await page.locator(".desk-backdrop").elementHandle();
-    await checkHandoff(page, "home", "works", "works/", false);
+    await checkHandoff(page, "home", "works", "works", false);
     await setting(page, "parallel", true);
-    await checkHandoff(page, "works", "articles", "archives/", true);
-    await checkHandoff(page, "articles", "albums", "albums/", true);
+    await checkHandoff(page, "works", "articles", "archives", true);
+    await checkHandoff(page, "articles", "albums", "albums", true);
     await checkHandoff(page, "albums", "home", "", true);
     for (const [method, from, to] of [["back", "home", "albums"], ["forward", "albums", "home"]]) {
       await page.evaluate(action => {
@@ -449,7 +507,7 @@ async function run() {
     assert.ok(await cachedMasksVisible(page));
     assert.equal(await page.evaluate(() => window.tileEncodes), 0);
     await setting(page, "reduce", true);
-    await directTurn(page, linkTo(page, "works/", ".site-nav"));
+    await directTurn(page, linkTo(page, "works", ".site-nav"));
     await setting(page, "reduce", false);
     await directTurn(page, linkTo(page, project, ".sheet-content"));
     await checkDocks(page, "works", "location");
@@ -457,14 +515,16 @@ async function run() {
     await checkHistoryAndAnchors(page);
     await checkAuxiliaryPages(page);
     await checkPublicBoundary(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await checkArticleHeadings(page);
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
       await page.setViewportSize(viewport);
       for (const dark of [false, true]) {
         await setting(page, "theme", dark);
         for (const [path, visibleTitle] of [
-          ["", false], ["works/", false], ["archives/", false], ["albums/", false],
-          ["search/", false], ["friends/", false], ["404.html", false],
-          [project, true], ["archives/learn-of-stylessp/", true], ["archives/class-source-list/", true],
+          ["", false], ["works", false], ["archives", false], ["albums", false],
+          ["search", false], ["friends", false], ["404.html", false],
+          [project, true], ["archives/learn-of-stylessp", true], ["archives/class-source-list", true],
         ]) {
           await page.goto(new URL(path, base).href);
           await page.waitForSelector("html[data-enhanced]", { state: "attached" });
@@ -472,7 +532,7 @@ async function run() {
           await checkPageTitle(page, visibleTitle);
           if (!visibleTitle) assert.equal(await page.locator("main").getAttribute("data-ruling"), "blank");
           await checkLayout(page);
-          if (["works/", "archives/", "albums/"].includes(path)) {
+          if (["works", "archives", "albums"].includes(path)) {
             assert.equal(await page.locator(".sheet-content .action-link").count(), 0, "the listing must start with its entries");
             const rows = await page.locator(".timeline > li").evaluateAll(entries => entries.map((entry, i) => ({
               dot: getComputedStyle(entry, "::after").content !== "none",
@@ -490,11 +550,11 @@ async function run() {
         }
       }
     }
-    await page.goto(new URL("works/", base).href);
+    await page.goto(new URL("works", base).href);
     await observeMotion(page);
-    await checkHandoff(page, "works", "albums", "albums/", true);
+    await checkHandoff(page, "works", "albums", "albums", true);
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
-    assert.equal((await staticPage.request.get(new URL("about/", base).href, { maxRedirects: 0 })).status(), 404);
+    assert.equal((await staticPage.request.get(new URL("about", base).href, { maxRedirects: 0 })).status(), 404);
     await staticPage.goto(base.href);
     await checkDocks(staticPage, "home", "page");
     const profile = staticPage.locator("main article .prose");
@@ -505,21 +565,26 @@ async function run() {
     await checkPageTitle(staticPage, true);
     assert.ok(await staticPage.locator("main article .prose p").first().isVisible(), "the work must be readable without scripts");
     await checkDocks(staticPage, "works", "location");
+    const permalink = staticPage.locator(".prose .heading-anchor").first();
+    const staticTarget = new URL(await permalink.getAttribute("href"), staticPage.url());
+    await permalink.focus();
+    await permalink.press("Enter");
+    await staticPage.waitForURL(staticTarget.href);
     await staticPage.locator("article .tag-list li").first().getByRole("link").click();
     await linkTo(staticPage, project, "main details[open]").waitFor({state: "visible"});
-    await linkTo(staticPage, "search/", ".site-header").click();
+    await linkTo(staticPage, "search", ".site-header").click();
     assert.equal(await staticPage.locator("main details[open]").count(), 0);
     const tag = staticPage.locator("main details").filter({hasText: "折纸"});
     await tag.locator("summary").click();
     await linkTo(staticPage, project, "main details[open]").waitFor({state: "visible"});
-    await staticPage.goto(new URL("archives/", base).href);
+    await staticPage.goto(new URL("archives", base).href);
     const inlineTag = staticPage.locator(".timeline .tag-list > li").first();
     assert.equal(await inlineTag.locator("a:visible").count(), 1, "each tag has one visible link without JavaScript");
     await inlineTag.locator("a:visible").click();
     await staticPage.locator("main details[open] :target").waitFor({state: "visible"});
     await staticPage.close();
     assert.deepEqual(errors, []);
-    console.log(engine, "passed four fold docks, home profile, grouped tags, full-text search, direct routes, accessibility, history, themes and draft visibility");
+    console.log(engine, "passed four fold docks, home profile, grouped tags, full-text search, direct routes, heading permalinks, scroll-based contents, accessibility, history, themes and draft visibility");
   } finally {
     await browser.close();
   }

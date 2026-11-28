@@ -26,4 +26,4 @@ art: crane
 
 ## 折痕从哪里来
 
-千纸鹤沿用 Amanda Ghassaei 的 Origami Simulator 收录的传统纸鹤折痕。作品集的王冠取形自折纸王子用一张方纸折成的四角皇冠，前方冠尖的一道中脊从尖顶一直通到底边。四款图标都从各自的换页动画末帧印出实心图与线稿。[四角皇冠教程](https://www.youtube.com/watch?v=P4gDGANNtBo) · [完整素材署名](../../credits.txt)
+千纸鹤沿用 Amanda Ghassaei 的 Origami Simulator 收录的传统纸鹤折痕。作品集的王冠取形自折纸王子用一张方纸折成的四角皇冠，前方冠尖的一道中脊从尖顶一直通到底边。四款图标都从各自的换页动画末帧印出实心图与线稿。[四角皇冠教程](https://www.youtube.com/watch?v=P4gDGANNtBo) · [完整素材署名](../credits.txt)

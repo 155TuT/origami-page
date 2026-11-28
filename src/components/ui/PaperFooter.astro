@@ -6,9 +6,9 @@ const year = new Date().getFullYear();
 ---
 <footer class="paper-footer" aria-label="站点信息与版权">
   <nav class="footer-links" aria-label="页脚导航">
-    <a href={href("friends/")}>友链</a>
+    <a href={href("friends")}>友链</a>
     <a href={href("feed.xml")} data-astro-reload aria-label="RSS 订阅"><span lang="en">RSS</span></a>
-    <a href={sectionURL("works", "fold-journal/")} aria-label={`©${year} ${siteName}，关于本站`}>©{year} {siteName}</a>
+    <a href={sectionURL("works", "fold-journal")} aria-label={`©${year} ${siteName}，关于本站`}>©{year} {siteName}</a>
   </nav>
   <div class="filings">
     <span>闽ICP备（待填写）</span>

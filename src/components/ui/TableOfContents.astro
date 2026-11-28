@@ -9,19 +9,63 @@ const { returnLabel = "返回文章列表", returnHref = sectionURL("articles") 
 const contents = Astro.props.headings.filter(h => h.depth === 2 || h.depth === 3);
 ---
 <Sidebar label="内容导航" sticky>
-  {contents.length > 0 && <nav aria-label="本篇目录">
+  {contents.length > 0 && <nav aria-label="本篇目录" data-article-toc>
     <h2>本篇目录</h2>
     <ol>{contents.map(h => (
-      <li class:list={{ subhead: h.depth === 3 }}><a href={"#" + h.slug}>{h.text}</a></li>
+      <li class:list={{ subhead: h.depth === 3 }}><a href={"#" + encodeURIComponent(h.slug)}>{h.text}</a></li>
     ))}</ol>
   </nav>}
   <ActionLink href={returnHref} arrow="↗">{returnLabel}</ActionLink>
 </Sidebar>
 
+<script>
+  function trackReadingPosition() {
+    const toc = document.querySelector<HTMLElement>("[data-article-toc]");
+    const paper = toc?.closest<HTMLElement>("main#content");
+    if (!toc || !paper) return;
+    const entries = Array.from(toc.querySelectorAll("a")).flatMap(link => {
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      return heading && paper.contains(heading) ? [{ link, heading }] : [];
+    });
+    if (!entries.length) return;
+    let current: HTMLAnchorElement | undefined;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const readingLine = paper.getBoundingClientRect().top + parseFloat(getComputedStyle(paper).scrollPaddingTop) + 1;
+      const atEnd = paper.scrollTop > 0 && paper.scrollTop + paper.clientHeight >= paper.scrollHeight - 1;
+      let index = entries.length - 1;
+      while (!atEnd && index > 0 && entries[index].heading.getBoundingClientRect().top > readingLine) index--;
+      const next = entries[index].link;
+      if (next === current) return;
+      current?.removeAttribute("aria-current");
+      next.setAttribute("aria-current", "location");
+      current = next;
+    };
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    const resize = new ResizeObserver(schedule);
+    resize.observe(paper);
+    const article = paper.querySelector("article");
+    if (article) resize.observe(article);
+    paper.addEventListener("scroll", schedule, { passive: true });
+    update();
+    document.addEventListener("astro:before-swap", () => {
+      paper.removeEventListener("scroll", schedule);
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+    }, { once: true });
+  }
+  document.addEventListener("astro:page-load", trackReadingPosition);
+</script>
+
 <style>
   ol { padding-inline-start: 1.4em; font-size: var(--text-small); color: var(--muted); line-height: 1.8; }
   li { padding-block: 3px; }
   li::marker { color: var(--faint); font: var(--text-caption) var(--serif); }
-  li a:hover { color: var(--accent); }
+  li a:is(:hover, :focus-visible, [aria-current="location"]) { color: var(--accent); }
+  a[aria-current="location"] { text-decoration: underline; text-underline-offset: .2em; }
   .subhead { margin-inline-start: 1em; }
 </style>

@@ -16,13 +16,13 @@ const index = entries.map(entry => ({
 }));
 ---
 <div class="site-search" data-search-index={JSON.stringify(index)}>
-  <form role="search" action={href("search/")} method="get" hidden>
+  <form role="search" action={href("search")} method="get" hidden>
     <input name="q" type="search" aria-label="关键词或标签" placeholder="关键词" />
     <button type="submit">全文搜索</button>
   </form>
   <div class="feedback">
     <p role="status" aria-live="polite"></p>
-    <span data-reset hidden><ActionLink href={href("search/")}>全部标签</ActionLink></span>
+    <span data-reset hidden><ActionLink href={href("search")}>全部标签</ActionLink></span>
   </div>
   <div class="groups" data-directory>
     {groups.map(({ label, tags }) => (
