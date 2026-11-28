@@ -1,0 +1,875 @@
+{
+  "recorded": "2026-11-28T16:08:04.720Z",
+  "os": "Windows_NT 10.0.26200",
+  "cpu": "AMD Ryzen AI 7 H 350 w/ Radeon 860M",
+  "browser": "158.0.8127.37",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+  "buttonCssPx": 64,
+  "dpr": 2,
+  "runsPerMode": 6,
+  "summary": {
+    "css": {
+      "gzipBytes": 4617,
+      "submittedMs": 9.7,
+      "firstPaintWindowMs": 24.1,
+      "heapDeltaBytes": 113552,
+      "arrayBufferDeltaBytes": 12251,
+      "processPrivateDeltaBytes": 14043136,
+      "rotationFrameP95Ms": 10.1
+    },
+    "canvas": {
+      "gzipBytes": 4978,
+      "submittedMs": 26.9,
+      "firstPaintWindowMs": 28.3,
+      "heapDeltaBytes": 136960,
+      "arrayBufferDeltaBytes": 161103,
+      "processPrivateDeltaBytes": 5380096,
+      "rotationFrameP95Ms": 10.1
+    },
+    "three": {
+      "gzipBytes": 131124,
+      "submittedMs": 100.9,
+      "firstPaintWindowMs": 110.7,
+      "heapDeltaBytes": 1366424,
+      "arrayBufferDeltaBytes": 862312,
+      "processPrivateDeltaBytes": 11372544,
+      "rotationFrameP95Ms": 10.1
+    }
+  },
+  "samples": [
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 9.7,
+      "firstPaintWindowMs": 23.3,
+      "gzipBytes": 4617,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "css.D8lskCIM.js",
+          "gzip": 1587,
+          "raw": 4055
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 113552,
+      "arrayBufferDeltaBytes": 12251,
+      "processPrivateDeltaBytes": 14598144,
+      "privateBefore": {
+        "renderer": 77103104,
+        "gpu": 106950656
+      },
+      "privateAfter": {
+        "renderer": 78655488,
+        "gpu": 119996416
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 41
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 27.1,
+      "firstPaintWindowMs": 28.1,
+      "gzipBytes": 4978,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "canvas.Cx2MrCL9.js",
+          "gzip": 709,
+          "raw": 1074
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 136960,
+      "arrayBufferDeltaBytes": 161103,
+      "processPrivateDeltaBytes": 3223552,
+      "privateBefore": {
+        "renderer": 74575872,
+        "gpu": 105984000
+      },
+      "privateAfter": {
+        "renderer": 76840960,
+        "gpu": 106942464
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 42
+    },
+    {
+      "engine": "three",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 117.5,
+      "firstPaintWindowMs": 125.4,
+      "gzipBytes": 131124,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "three.Y7vbX7zc.js",
+          "gzip": 126855,
+          "raw": 508111
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 1366408,
+      "arrayBufferDeltaBytes": 862312,
+      "processPrivateDeltaBytes": 11411456,
+      "privateBefore": {
+        "renderer": 73265152,
+        "gpu": 106524672
+      },
+      "privateAfter": {
+        "renderer": 80515072,
+        "gpu": 110686208
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 46
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 27.6,
+      "firstPaintWindowMs": 28.4,
+      "gzipBytes": 4978,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "canvas.Cx2MrCL9.js",
+          "gzip": 709,
+          "raw": 1074
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 136904,
+      "arrayBufferDeltaBytes": 161103,
+      "processPrivateDeltaBytes": 5173248,
+      "privateBefore": {
+        "renderer": 74919936,
+        "gpu": 107569152
+      },
+      "privateAfter": {
+        "renderer": 78774272,
+        "gpu": 108888064
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 42
+    },
+    {
+      "engine": "three",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 101.1,
+      "firstPaintWindowMs": 108.2,
+      "gzipBytes": 131124,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "three.Y7vbX7zc.js",
+          "gzip": 126855,
+          "raw": 508111
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 1365840,
+      "arrayBufferDeltaBytes": 862312,
+      "processPrivateDeltaBytes": 12824576,
+      "privateBefore": {
+        "renderer": 74952704,
+        "gpu": 105541632
+      },
+      "privateAfter": {
+        "renderer": 83140608,
+        "gpu": 110178304
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 46
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 9.9,
+      "firstPaintWindowMs": 24.8,
+      "gzipBytes": 4617,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "css.D8lskCIM.js",
+          "gzip": 1587,
+          "raw": 4055
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 113552,
+      "arrayBufferDeltaBytes": 12251,
+      "processPrivateDeltaBytes": 14958592,
+      "privateBefore": {
+        "renderer": 73109504,
+        "gpu": 106479616
+      },
+      "privateAfter": {
+        "renderer": 74592256,
+        "gpu": 119955456
+      },
+      "rotationFrameP95Ms": 10.2,
+      "frames": 42
+    },
+    {
+      "engine": "three",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 98.8,
+      "firstPaintWindowMs": 106.7,
+      "gzipBytes": 131124,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "three.Y7vbX7zc.js",
+          "gzip": 126855,
+          "raw": 508111
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 1366504,
+      "arrayBufferDeltaBytes": 862312,
+      "processPrivateDeltaBytes": 10825728,
+      "privateBefore": {
+        "renderer": 80138240,
+        "gpu": 107671552
+      },
+      "privateAfter": {
+        "renderer": 86925312,
+        "gpu": 111710208
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 46
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 10.7,
+      "firstPaintWindowMs": 25.4,
+      "gzipBytes": 4617,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "css.D8lskCIM.js",
+          "gzip": 1587,
+          "raw": 4055
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 113552,
+      "arrayBufferDeltaBytes": 12251,
+      "processPrivateDeltaBytes": 13488128,
+      "privateBefore": {
+        "renderer": 76165120,
+        "gpu": 106360832
+      },
+      "privateAfter": {
+        "renderer": 77062144,
+        "gpu": 118951936
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 42
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 24.2,
+      "firstPaintWindowMs": 25,
+      "gzipBytes": 4978,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "canvas.Cx2MrCL9.js",
+          "gzip": 709,
+          "raw": 1074
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 136960,
+      "arrayBufferDeltaBytes": 161103,
+      "processPrivateDeltaBytes": 5496832,
+      "privateBefore": {
+        "renderer": 73748480,
+        "gpu": 106352640
+      },
+      "privateAfter": {
+        "renderer": 77754368,
+        "gpu": 107843584
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 42
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 9.4,
+      "firstPaintWindowMs": 19.1,
+      "gzipBytes": 4617,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "css.D8lskCIM.js",
+          "gzip": 1587,
+          "raw": 4055
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 113552,
+      "arrayBufferDeltaBytes": 12251,
+      "processPrivateDeltaBytes": 12636160,
+      "privateBefore": {
+        "renderer": 75018240,
+        "gpu": 106799104
+      },
+      "privateAfter": {
+        "renderer": 75800576,
+        "gpu": 118652928
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 41
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 26.6,
+      "firstPaintWindowMs": 27.4,
+      "gzipBytes": 4978,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "canvas.Cx2MrCL9.js",
+          "gzip": 709,
+          "raw": 1074
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 136960,
+      "arrayBufferDeltaBytes": 161103,
+      "processPrivateDeltaBytes": 5943296,
+      "privateBefore": {
+        "renderer": 72060928,
+        "gpu": 105857024
+      },
+      "privateAfter": {
+        "renderer": 76529664,
+        "gpu": 107331584
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 42
+    },
+    {
+      "engine": "three",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 100.8,
+      "firstPaintWindowMs": 113.2,
+      "gzipBytes": 131124,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "three.Y7vbX7zc.js",
+          "gzip": 126855,
+          "raw": 508111
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 1366048,
+      "arrayBufferDeltaBytes": 862312,
+      "processPrivateDeltaBytes": 11468800,
+      "privateBefore": {
+        "renderer": 71962624,
+        "gpu": 105345024
+      },
+      "privateAfter": {
+        "renderer": 79142912,
+        "gpu": 109633536
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 46
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 25.9,
+      "firstPaintWindowMs": 44.7,
+      "gzipBytes": 4978,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "canvas.Cx2MrCL9.js",
+          "gzip": 709,
+          "raw": 1074
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 137100,
+      "arrayBufferDeltaBytes": 161103,
+      "processPrivateDeltaBytes": 6692864,
+      "privateBefore": {
+        "renderer": 72753152,
+        "gpu": 108265472
+      },
+      "privateAfter": {
+        "renderer": 77824000,
+        "gpu": 109887488
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 42
+    },
+    {
+      "engine": "three",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 97,
+      "firstPaintWindowMs": 105.3,
+      "gzipBytes": 131124,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "three.Y7vbX7zc.js",
+          "gzip": 126855,
+          "raw": 508111
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 1366468,
+      "arrayBufferDeltaBytes": 862312,
+      "processPrivateDeltaBytes": 11333632,
+      "privateBefore": {
+        "renderer": 75014144,
+        "gpu": 107237376
+      },
+      "privateAfter": {
+        "renderer": 81891328,
+        "gpu": 111693824
+      },
+      "rotationFrameP95Ms": 10.2,
+      "frames": 46
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 9,
+      "firstPaintWindowMs": 25.4,
+      "gzipBytes": 4617,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "css.D8lskCIM.js",
+          "gzip": 1587,
+          "raw": 4055
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 113552,
+      "arrayBufferDeltaBytes": 12251,
+      "processPrivateDeltaBytes": 14843904,
+      "privateBefore": {
+        "renderer": 71368704,
+        "gpu": 105840640
+      },
+      "privateAfter": {
+        "renderer": 73949184,
+        "gpu": 118104064
+      },
+      "rotationFrameP95Ms": 10.2,
+      "frames": 42
+    },
+    {
+      "engine": "three",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 115.9,
+      "firstPaintWindowMs": 124.3,
+      "gzipBytes": 131124,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "three.Y7vbX7zc.js",
+          "gzip": 126855,
+          "raw": 508111
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 1366440,
+      "arrayBufferDeltaBytes": 862312,
+      "processPrivateDeltaBytes": 10649600,
+      "privateBefore": {
+        "renderer": 73609216,
+        "gpu": 105893888
+      },
+      "privateAfter": {
+        "renderer": 80084992,
+        "gpu": 110067712
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 46
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 9.7,
+      "firstPaintWindowMs": 18.8,
+      "gzipBytes": 4617,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "css.D8lskCIM.js",
+          "gzip": 1587,
+          "raw": 4055
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 113552,
+      "arrayBufferDeltaBytes": 12251,
+      "processPrivateDeltaBytes": 12820480,
+      "privateBefore": {
+        "renderer": 72921088,
+        "gpu": 106848256
+      },
+      "privateAfter": {
+        "renderer": 73768960,
+        "gpu": 118820864
+      },
+      "rotationFrameP95Ms": 10.2,
+      "frames": 42
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "submittedMs": 27.7,
+      "firstPaintWindowMs": 42.6,
+      "gzipBytes": 4978,
+      "resources": [
+        {
+          "file": "seal.WdcrZtE_.js",
+          "gzip": 2042,
+          "raw": 3581
+        },
+        {
+          "file": "rolldown-runtime.DK3Fl9T5.js",
+          "gzip": 154,
+          "raw": 158
+        },
+        {
+          "file": "canvas.Cx2MrCL9.js",
+          "gzip": 709,
+          "raw": 1074
+        },
+        {
+          "file": "relief.DbsfagF7.js",
+          "gzip": 1239,
+          "raw": 2342
+        },
+        {
+          "file": "shape.C6lyaoMo.js",
+          "gzip": 834,
+          "raw": 1455
+        }
+      ],
+      "heapDeltaBytes": 137156,
+      "arrayBufferDeltaBytes": 161103,
+      "processPrivateDeltaBytes": 5263360,
+      "privateBefore": {
+        "renderer": 75816960,
+        "gpu": 105275392
+      },
+      "privateAfter": {
+        "renderer": 78823424,
+        "gpu": 107532288
+      },
+      "rotationFrameP95Ms": 10.1,
+      "frames": 42
+    }
+  ]
+}

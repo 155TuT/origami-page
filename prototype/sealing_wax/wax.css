@@ -1,0 +1,52 @@
+.css-wax {
+  position: relative;
+  --deep: color-mix(in srgb, var(--pigment) 48%, #190e14);
+  --shade: color-mix(in srgb, var(--pigment) 74%, #26101a);
+  --lit: color-mix(in srgb, var(--pigment) 78%, #ecb8ac);
+  --glint: color-mix(in srgb, var(--pigment) 46%, #f8dbcb);
+}
+.css-wax-plane, .css-wax-pool { position: absolute; inset: 0; width: 100px; height: 100px; transform-origin: 0 0; }
+.css-wax-pool {
+  clip-path: var(--wax-outline);
+  background: linear-gradient(137deg, var(--lit) 9%, var(--shade) 44%, var(--deep) 83%);
+}
+.css-wax-skin {
+  position: absolute; inset: 0; clip-path: var(--wax-outline);
+  transform: translate(-.35px, -.85px) scale(.982, .969);
+  background:
+    radial-gradient(ellipse 12% 5% at 31% 15%, var(--glint), transparent 90%),
+    radial-gradient(ellipse 4% 13% at 11% 38%, var(--lit), transparent 90%),
+    radial-gradient(ellipse 10% 5% at 28% 82%, var(--lit), transparent 93%),
+    radial-gradient(ellipse 8% 12% at 81% 61%, var(--lit), transparent 86%),
+    radial-gradient(ellipse 24% 13% at 51% 12%, var(--lit), transparent 84%),
+    conic-gradient(from 25deg at 49% 47%, var(--pigment), var(--shade) 12%, var(--lit) 21%, var(--shade) 31%, var(--pigment) 48%, var(--shade) 57%, var(--lit) 71%, var(--pigment) 85%, var(--pigment));
+}
+.css-wax-bank {
+  position: absolute;
+  inset: 16.9% 20.2% 21.3% 14.8%;
+  border-radius: 49% 51% 48% 52% / 52% 46% 54% 48%;
+  background: radial-gradient(ellipse at 37% 32%, color-mix(in srgb, var(--pigment) 90%, var(--lit)), var(--pigment) 58%, var(--shade) 96%);
+  box-shadow: inset 1.4px 2.3px 2px var(--deep), inset -1px -1.4px 1.1px var(--lit),
+    -1.4px -2.6px 2px var(--lit), 2px 3px 2px var(--shade);
+}
+.css-wax-face, .css-wax-ring, .css-wax-bead, .css-wax-symbol, .css-wax-print { position: absolute; }
+.css-wax-face { width: 0; height: 0; }
+.css-wax-ring {
+  left: calc(-1 * var(--radius)); top: calc(-1 * var(--radius));
+  width: calc(2 * var(--radius)); height: calc(2 * var(--radius));
+  border: solid var(--lit); border-radius: 50%; box-shadow: .4px .7px .55px var(--deep);
+}
+.css-wax-bead {
+  border-radius: 50%; transform: translate(-50%, -50%);
+  background: linear-gradient(145deg, var(--glint), var(--pigment) 68%);
+  box-shadow: .3px .55px .5px var(--deep);
+}
+.css-wax-symbol { transform-origin: 0 0; }
+.css-wax-print {
+  top: -50px; left: -50px; width: 100px; height: 100px;
+  display: grid; place-content: center; white-space: nowrap; line-height: 1;
+}
+.css-wax-print.cut { background: currentColor; }
+.css-wax-print.mark-low { color: var(--deep); transform: translate(1.65px, 2.4px); }
+.css-wax-print.mark-high { color: var(--glint); transform: translate(-1.4px, -1.65px); }
+.css-wax-print.mark-face { color: color-mix(in srgb, var(--pigment) 89%, var(--lit)); }

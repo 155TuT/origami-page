@@ -1,0 +1,135 @@
+{
+  "recorded": "2026-11-28T17:04:32.231Z",
+  "os": "Windows_NT 10.0.26200",
+  "cpu": "AMD Ryzen AI 7 H 350 w/ Radeon 860M ",
+  "browser": "158.0.8127.37",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+  "buttonCssPx": 80,
+  "dpr": 2,
+  "runsPerMode": 6,
+  "scope": "Single button after local scripts and styles load; no HTTP, no rotation, V8 memory after GC.",
+  "summary": {
+    "canvas": {
+      "drawMs": 41.3,
+      "frameOpportunityMs": 186.6,
+      "heapDeltaBytes": 105320,
+      "backingDeltaBytes": 231036
+    },
+    "css": {
+      "drawMs": 1.2,
+      "frameOpportunityMs": 161,
+      "heapDeltaBytes": 86644,
+      "backingDeltaBytes": 243
+    }
+  },
+  "samples": [
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 40.4,
+      "frameOpportunityMs": 155.7,
+      "heapDeltaBytes": 105404,
+      "backingDeltaBytes": 231036
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 0.9,
+      "frameOpportunityMs": 221.4,
+      "heapDeltaBytes": 86644,
+      "backingDeltaBytes": 243
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 1.5,
+      "frameOpportunityMs": 157.9,
+      "heapDeltaBytes": 86644,
+      "backingDeltaBytes": 243
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 43.9,
+      "frameOpportunityMs": 171.9,
+      "heapDeltaBytes": 105336,
+      "backingDeltaBytes": 231036
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 41.5,
+      "frameOpportunityMs": 206.7,
+      "heapDeltaBytes": 105196,
+      "backingDeltaBytes": 231036
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 0.9,
+      "frameOpportunityMs": 161.1,
+      "heapDeltaBytes": 86644,
+      "backingDeltaBytes": 243
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 1.4,
+      "frameOpportunityMs": 198.7,
+      "heapDeltaBytes": 86644,
+      "backingDeltaBytes": 243
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 42.7,
+      "frameOpportunityMs": 201.2,
+      "heapDeltaBytes": 105264,
+      "backingDeltaBytes": 231036
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 40.8,
+      "frameOpportunityMs": 161.7,
+      "heapDeltaBytes": 105304,
+      "backingDeltaBytes": 231036
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 1.4,
+      "frameOpportunityMs": 160.9,
+      "heapDeltaBytes": 86644,
+      "backingDeltaBytes": 243
+    },
+    {
+      "engine": "css",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 1,
+      "frameOpportunityMs": 159,
+      "heapDeltaBytes": 86644,
+      "backingDeltaBytes": 243
+    },
+    {
+      "engine": "canvas",
+      "browser": "158.0.8127.37",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "drawMs": 41.1,
+      "frameOpportunityMs": 203.3,
+      "heapDeltaBytes": 105336,
+      "backingDeltaBytes": 231036
+    }
+  ]
+}

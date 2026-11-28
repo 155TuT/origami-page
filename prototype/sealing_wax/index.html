@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>火漆印样 · 折间</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../src/styles/tokens.css">
+  <link rel="stylesheet" href="../selection/selection.css">
+  <link rel="stylesheet" href="specimen.css">
+  <link rel="stylesheet" href="wax.css">
+  <script src="settings.js" defer></script>
+  <script src="dies.js" defer></script>
+  <script src="shape.js" defer></script>
+  <script src="relief.js" defer></script>
+  <script src="canvas.js" defer></script>
+  <script src="css.js" defer></script>
+  <script src="seal.js" defer></script>
+  <script src="specimen.js" defer></script>
+</head>
+<body>
+  <svg class="paper-inks" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="fiber-dark" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feFlood style="flood-color:var(--bg-strong-fiber)"/><feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="fiber-light" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feFlood style="flood-color:var(--bg-lite-fiber)"/><feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+  <a class="skip" href="#proof">跳到火漆印样</a>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="wordmark" href="../selection/index.html"><strong>折间</strong><i lang="en">Fold Journal</i></a>
+      <nav aria-label="样张导航">
+        <a href="../selection/index.html">字体与图标</a>
+        <a href="../selection/folds.html">栏目折纸</a>
+        <a href="#proof" aria-current="page">火漆印样</a>
+      </nav>
+    </div>
+  </header>
+  <main id="proof" class="wax-board">
+    <header class="sample-title">
+      <h1>火漆印样</h1>
+      <a href="#study">查看材质对照</a>
+    </header>
+    <div class="workbench">
+      <figure class="wax-specimen">
+        <div class="letter-bed">
+          <div class="letter" aria-hidden="true"><div class="letter-fold"></div><div class="letter-flap"><div></div></div></div>
+          <button class="wax-seal proof" type="button" id="envelope-seal" aria-label="将信封印章旋转四分之一圈" title="旋转信封印章">
+            <span class="wax-holder" aria-hidden="true"><span data-wax-art></span></span>
+          </button>
+        </div>
+        <figcaption><span id="wax-caption">酒红 · 百合纹章</span><span>点按封蜡旋转 90°</span></figcaption>
+      </figure>
+      <form class="wax-options" aria-label="印章调样">
+        <fieldset><legend>蜡色</legend><div class="choices pigments">
+          <label><input type="radio" name="pigment" value="oxblood" checked><span><b style="--swatch:var(--seal-oxblood)"></b>酒红</span></label>
+          <label><input type="radio" name="pigment" value="pine"><span><b style="--swatch:var(--seal-pine)"></b>松绿</span></label>
+          <label><input type="radio" name="pigment" value="indigo"><span><b style="--swatch:var(--seal-indigo)"></b>靛青</span></label>
+          <label><input type="radio" name="pigment" value="amber"><span><b style="--swatch:var(--seal-amber)"></b>琥珀</span></label>
+          <label class="picker"><input type="color" id="custom-color" aria-label="自选蜡色"><span>自选</span></label>
+        </div></fieldset>
+        <fieldset><legend>印面</legend>
+          <div class="choices" id="die-options"></div>
+          <label class="lettering" hidden>印文 <input name="lettering" type="text" value="FJ" placeholder="一至四个字" autocomplete="off" spellcheck="false"></label>
+        </fieldset>
+        <fieldset><legend>绘制方式</legend><div class="choices">
+          <label><input type="radio" name="engine" value="canvas" checked><span>Canvas 2D</span></label>
+          <label><input type="radio" name="engine" value="css"><span>纯 CSS</span></label>
+        </div></fieldset>
+        <p class="wax-status" role="status"></p>
+      </form>
+    </div>
+    <details class="wax-study" id="study">
+      <summary>三种材质的原尺寸对照 <span>64 px 初版</span></summary>
+      <figure>
+        <img src="comparison.webp" width="1000" height="480" loading="lazy" alt="从左至右为 CSS、Canvas 2D 和 Three.js 的放大图与初版按钮实拍">
+        <figcaption>初版采用 64 px 按钮。Canvas 2D 能保留厚蜡与浮雕的反光，本页将这份材质用于右下角的 80 px 设置入口。</figcaption>
+      </figure>
+      <p><a href="README.md">制作方法、印面替换与实测记录</a></p>
+    </details>
+    <noscript>请启用 JavaScript 以调配印面和打开阅读设置。</noscript>
+  </main>
+
+  <div class="wax-dock" id="wax-dock">
+    <button class="wax-seal tool" type="button" id="settings-seal" aria-label="阅读设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="reading-note" title="阅读设置">
+      <span class="wax-holder" aria-hidden="true"><span data-wax-art></span></span>
+    </button>
+    <div class="note-wrap" id="reading-note" role="dialog" aria-labelledby="note-title" aria-hidden="true" inert>
+      <div class="note-paper">
+        <header class="note-heading">
+          <h2 id="note-title">阅读设置</h2>
+          <button class="note-close" type="button" aria-label="关闭阅读设置" title="关闭阅读设置"><span aria-hidden="true">×</span></button>
+        </header>
+        <fieldset class="note-theme"><legend>纸面</legend>
+          <div class="theme-options">
+            <label><input type="radio" name="paper" value="system" checked><span>随系统</span></label>
+            <label><input type="radio" name="paper" value="light"><span>浅色</span></label>
+            <label><input type="radio" name="paper" value="dark"><span>深色</span></label>
+          </div>
+        </fieldset>
+        <label class="note-switch"><span>显示纸纹</span><input type="checkbox" role="switch" id="show-fibers" checked></label>
+        <label class="note-switch"><span>减少动态效果 <small id="system-motion" hidden>随系统开启</small></span><input type="checkbox" role="switch" id="reduce-motion"></label>
+        <span class="note-sweep" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
