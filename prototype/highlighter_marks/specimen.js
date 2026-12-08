@@ -49,13 +49,15 @@
   }
 
   function setTheme(dark) {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const theme = dark ? "dark" : "light";
+    const changed = document.documentElement.dataset.theme !== theme;
+    document.documentElement.dataset.theme = theme;
     const label = dark ? "切换到浅色纸面" : "切换到深色纸面";
     for (const button of document.querySelectorAll(".paper-theme")) {
       button.title = label;
       button.setAttribute("aria-label", label);
     }
-    paintCanvas();
+    if (changed) paintCanvas();
   }
 
   for (const { strip } of samples) {

@@ -42,14 +42,14 @@
   color: var(--pigment);
 }
 .css-ink {
-  --pool: color-mix(in srgb, var(--pigment) 18%, transparent);
+  --pool: color-mix(in srgb, var(--pigment) 11%, transparent);
   clip-path: polygon(var(--entry) var(--shoulder), 16% 4%, 35% 6%, 60% 3%, 79% 5%,
     96% 1%, 98% 8%, 97.8% 21%, 99% 42%, 98.5% 57%, 100% 86%, 97% 93%,
     82% 90%, 64% var(--belly), 46% 95%, 23% 100%, 1% 94%, 1.5% 70%, 0 49%, .9% 28%);
   background:
     linear-gradient(95deg, var(--pool), transparent 14% 76%, var(--pool) 91%, transparent),
     linear-gradient(2deg, transparent 8%, var(--pool) 17%, transparent 29% 68%, var(--pool) 87%, transparent),
-    color-mix(in srgb, var(--pigment) 26%, transparent);
+    color-mix(in srgb, var(--pigment) var(--nib-wash), transparent);
 }
 .css-ink::before, .css-ink::after {
   content: "";
@@ -57,7 +57,7 @@
   inset: 0;
 }
 .css-ink::before {
-  background: color-mix(in srgb, var(--pigment) 15%, transparent);
+  background: color-mix(in srgb, var(--pigment) 10%, transparent);
   clip-path: polygon(0 8%, 9% 0, 15% 73%, 44% 76%, 72% 71%, 95% 78%,
     98% 91%, 64% 83%, 36% 89%, 6% 97%);
 }
@@ -72,17 +72,17 @@
 /* The little yellow piece pins the paper down; a second piece can be chosen
    as the active mark. Its printed bands end at the same torn silhouette. */
 .pin-tape, :root:has(#tape:checked) .css-ink {
-  --cut: var(--entry, 2%);
+  --cut: min(var(--entry, 2%), 1.15px);
   clip-path: polygon(1% 3%, 21% 2%, 47% 4%, 72% 1%, 99% 3%, 98% 14%,
     100% 24%, 98.5% 38%, 99.5% 49%, 98% 64%, 100% 79%, 98.5% 88%, 99% 97%,
     72% 95%, 50% 98%, 29% 96%, 1% 100%, 2% 87%, .5% 77%, var(--cut) 65%,
     1% 50%, 2% 41%, 0 26%, var(--cut) 14%);
+  /* The stripes let the backing show through, including the dark stock. */
+  mask-image: repeating-linear-gradient(46deg, black 0 4.8px,
+    rgb(0 0 0 / .34) 5.1px 6.35px, black 6.65px 8px);
   background:
-    repeating-linear-gradient(46deg, transparent 0 4.8px,
-      color-mix(in srgb, var(--mark-print) 48%, transparent) 5.1px 6.35px, transparent 6.65px 8px),
     linear-gradient(172deg, transparent 32%, color-mix(in srgb, var(--pigment) 15%, transparent)),
     color-mix(in srgb, var(--pigment) var(--tape-load, 42%), transparent);
 }
 .pin-tape { --pigment: var(--pin-pigment); --tape-load: 64%; }
-[data-theme="dark"] .pin-tape { --mark-print: var(--ink); }
 :root:has(#tape:checked) .css-ink::before, :root:has(#tape:checked) .css-ink::after { content: none; }

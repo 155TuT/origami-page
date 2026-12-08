@@ -4,42 +4,44 @@
   --strip-paper: color-mix(in srgb, var(--surface) 45%, white);
   --mat-paper: color-mix(in srgb, var(--wash) 55%, var(--surface));
   --mat-grid: color-mix(in srgb, var(--line-dark) 13%, transparent);
-  --mark-print: var(--accent-ink);
-  --dye-green: #71a57b;
+  --dye-green: #79ad70;
   --dye-honey: #d9ab50;
   --dye-blue: #799eaf;
   --dye-pink: #ca9391;
   --pigment: var(--dye-green);
+  --nib-wash: 19%;
   --pin-pigment: #e5b959;
-  --active-type: color-mix(in srgb, var(--pigment) 35%, var(--ink));
+  --active-type: color-mix(in srgb, var(--pigment) var(--type-tint, 35%), var(--ink));
   --proof-type: var(--text-body);
 }
 :root[data-theme="dark"] {
   --strip-paper: color-mix(in srgb, var(--surface) 89%, var(--muted));
   --mat-paper: color-mix(in srgb, var(--base) 65%, var(--surface));
-  --mark-print: color-mix(in srgb, var(--strip-paper) 58%, var(--ink));
   --mark-opacity: .56;
+  --nib-wash: 30%;
   --dye-green: #a2c69b;
   --dye-honey: #e7bf74;
   --dye-blue: #a4c3cd;
   --dye-pink: #ddb1ae;
   --active-type: var(--ink);
 }
-:root:has(#honey:checked) { --pigment: var(--dye-honey); }
+:root:has(#honey:checked) { --pigment: var(--dye-honey); --type-tint: 29%; }
 :root:has(#blue:checked) { --pigment: var(--dye-blue); }
 :root:has(#pink:checked) { --pigment: var(--dye-pink); }
 [hidden] { display: none !important; }
 
-/* Direct backgrounds also show the project's paper fibers when opened from disk. */
-body::before, body::after {
+.fiber-inks { position: absolute; pointer-events: none; }
+/* File URLs can restrict external CSS masks. Use the printed VI tiles when
+   the shared desk-texture loader cannot populate the two cached masks. */
+html:has(#desk-texture:not([data-version])) body::before,
+html:has(#desk-texture:not([data-version])) body::after {
   mask: none;
   background: url("../../src/assets/paper/fiber-strong.webp") repeat 0 0 / 384px;
-  opacity: .32;
-  mix-blend-mode: multiply;
+  filter: url(#fiber-dark);
 }
-body::after {
+html:has(#desk-texture:not([data-version])) body::after {
   background-image: url("../../src/assets/paper/fiber-lite.webp");
-  mix-blend-mode: screen;
+  filter: url(#fiber-light);
 }
 .bar-inner { align-items: center; }
 .bar nav { font-size: var(--text-small); }

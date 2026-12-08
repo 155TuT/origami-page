@@ -43,8 +43,8 @@
     return path;
   }
 
-  function drawMarker(ctx, w, h, random) {
-    ctx.globalAlpha = .30;
+  function drawMarker(ctx, w, h, random, wash) {
+    ctx.globalAlpha = wash;
     ctx.fillRect(0, 0, w, h);
 
     // Ink settles in the first nib impression and in a few lengthwise bands.
@@ -53,7 +53,7 @@
     pool.addColorStop(0, ctx.fillStyle);
     pool.addColorStop(1, "transparent");
     ctx.fillStyle = pool;
-    ctx.globalAlpha = .23;
+    ctx.globalAlpha = .18;
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(w * .10, 0);
@@ -98,22 +98,21 @@
     }
   }
 
-  function drawTape(ctx, w, h, random, print) {
+  function drawTape(ctx, w, h, random) {
     ctx.globalAlpha = .45;
     ctx.fillRect(0, 0, w, h);
     ctx.globalAlpha = .09;
     ctx.fillRect(0, h * .85, w, h);
-    ctx.strokeStyle = print;
-    // Match the CSS print pitch measured perpendicular to the diagonal.
+    // Clear bands reveal the backing. Match the CSS pitch perpendicular to the diagonal.
+    ctx.globalCompositeOperation = "destination-out";
     for (let x = -h + random() * 5; x < w; x += 11.3) {
       ctx.lineWidth = 1.25 + random() * .38;
-      ctx.globalAlpha = .40 + random() * .12;
+      ctx.globalAlpha = .60 + random() * .12;
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x + h * .98 + random() * .35, h);
       ctx.stroke();
     }
-    ctx.globalCompositeOperation = "destination-out";
     for (let i = 0; i < w * .55; i++) {
       ctx.globalAlpha = .10 + random() * .18;
       ctx.fillRect(random() * w, random() * h, .35 + random() * .85, .22);
@@ -136,8 +135,8 @@
     ctx.save();
     ctx.clip(silhouette(w, h, random, tape));
     ctx.fillStyle = ctx.strokeStyle = style.color;
-    if (tape) drawTape(ctx, w, h, random, style.getPropertyValue("--mark-print").trim());
-    else drawMarker(ctx, w, h, random);
+    if (tape) drawTape(ctx, w, h, random);
+    else drawMarker(ctx, w, h, random, parseFloat(style.getPropertyValue("--nib-wash")) / 100);
     ctx.restore();
     return true;
   };

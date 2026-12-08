@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../selection/selection.css">
   <link rel="stylesheet" href="specimen.css">
   <link rel="stylesheet" href="marks.css">
+  <style id="desk-texture"></style>
+  <script src="../../src/scripts/desk-texture.cjs"></script>
   <script>
     document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   </script>
@@ -17,6 +19,12 @@
   <script defer src="specimen.js"></script>
 </head>
 <body>
+  <svg class="fiber-inks" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="fiber-dark" color-interpolation-filters="sRGB"><feFlood style="flood-color:var(--bg-strong-fiber)"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+      <filter id="fiber-light" color-interpolation-filters="sRGB"><feFlood style="flood-color:var(--bg-lite-fiber)"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+    </defs>
+  </svg>
   <a class="skip" href="#proof">跳到顶栏试笔</a>
   <header class="bar">
     <div class="bar-inner">
@@ -92,8 +100,8 @@
 
     <aside class="verdict" aria-label="选用建议">
       <h2>选用建议</h2>
-      <p class="marker-note">荧光笔我会选 <span lang="en">Canvas</span>。看收笔的右端，几缕细小的纸白穿过浅墨，放大后仍像一笔划过。</p>
-      <p class="tape-note">透明胶带我会选纯 <span lang="en">CSS</span>。在顶栏原寸下，斜纹、透出的纸色和微斜的撕口就足以认出这截胶带。</p>
+      <p class="marker-note">荧光笔选 <span lang="en">Canvas</span>。起笔略深，收笔处露出几缕纸白，能看出笔尖划过的方向。</p>
+      <p class="tape-note">透明胶带选纯 <span lang="en">CSS</span>。在顶栏原寸下，斜纹、透出的纸色和两端的小缺口就足以认出这截胶带。</p>
     </aside>
   </main>
 </body>
