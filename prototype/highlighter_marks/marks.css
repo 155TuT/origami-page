@@ -1,0 +1,88 @@
+/* The type stays on its baseline. Only the material moves. Both renderers
+   measure this same box, including the unequal overhang at the two ends. */
+.word {
+  --left: .37em;
+  --right: .15em;
+  --drop: .23em;
+  --tilt: -2.4deg;
+  --thickness: .82em;
+  --entry: 3%;
+  --shoulder: 6%;
+  --belly: 94%;
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  white-space: nowrap;
+  font: var(--weight-medium) var(--proof-type)/1.45 var(--serif);
+}
+.word[data-hand="1"] {
+  --left: .13em; --right: .43em; --drop: .2em; --tilt: 1.7deg;
+  --thickness: .76em; --entry: 1%; --shoulder: 11%; --belly: 98%;
+}
+.word[data-hand="2"] {
+  --left: .42em; --right: .09em; --drop: .26em; --tilt: -3.2deg;
+  --thickness: .79em; --entry: 5%; --shoulder: 3%; --belly: 91%;
+}
+.word[data-hand="3"] {
+  --left: .18em; --right: .32em; --drop: .17em; --tilt: -.8deg;
+  --thickness: .87em; --entry: 2%; --shoulder: 9%; --belly: 96%;
+}
+.imprint {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  left: calc(0px - var(--left));
+  top: calc(50% + var(--drop));
+  width: calc(100% + var(--left) + var(--right));
+  height: var(--thickness);
+  transform: translateY(-50%) rotate(var(--tilt));
+  transform-origin: 40% 50%;
+  opacity: var(--mark-opacity, 1);
+  pointer-events: none;
+  color: var(--pigment);
+}
+.css-ink {
+  --pool: color-mix(in srgb, var(--pigment) 18%, transparent);
+  clip-path: polygon(var(--entry) var(--shoulder), 16% 4%, 35% 6%, 60% 3%, 79% 5%,
+    96% 1%, 98% 8%, 97.8% 21%, 99% 42%, 98.5% 57%, 100% 86%, 97% 93%,
+    82% 90%, 64% var(--belly), 46% 95%, 23% 100%, 1% 94%, 1.5% 70%, 0 49%, .9% 28%);
+  background:
+    linear-gradient(95deg, var(--pool), transparent 14% 76%, var(--pool) 91%, transparent),
+    linear-gradient(2deg, transparent 8%, var(--pool) 17%, transparent 29% 68%, var(--pool) 87%, transparent),
+    color-mix(in srgb, var(--pigment) 26%, transparent);
+}
+.css-ink::before, .css-ink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.css-ink::before {
+  background: color-mix(in srgb, var(--pigment) 15%, transparent);
+  clip-path: polygon(0 8%, 9% 0, 15% 73%, 44% 76%, 72% 71%, 95% 78%,
+    98% 91%, 64% 83%, 36% 89%, 6% 97%);
+}
+.css-ink::after {
+  left: 53%;
+  background: linear-gradient(-2deg, transparent 26%, var(--strip-paper) 29%, transparent 32% 51%,
+    var(--strip-paper) 55%, transparent 60%);
+  opacity: .34;
+  clip-path: polygon(0 47%, 64% 52%, 58% 24%, 100% 17%, 100% 79%, 13% 70%);
+}
+
+/* The little yellow piece pins the paper down; a second piece can be chosen
+   as the active mark. Its printed bands end at the same torn silhouette. */
+.pin-tape, :root:has(#tape:checked) .css-ink {
+  --cut: var(--entry, 2%);
+  clip-path: polygon(1% 3%, 21% 2%, 47% 4%, 72% 1%, 99% 3%, 98% 14%,
+    100% 24%, 98.5% 38%, 99.5% 49%, 98% 64%, 100% 79%, 98.5% 88%, 99% 97%,
+    72% 95%, 50% 98%, 29% 96%, 1% 100%, 2% 87%, .5% 77%, var(--cut) 65%,
+    1% 50%, 2% 41%, 0 26%, var(--cut) 14%);
+  background:
+    repeating-linear-gradient(46deg, transparent 0 4.8px,
+      color-mix(in srgb, var(--mark-print) 48%, transparent) 5.1px 6.35px, transparent 6.65px 8px),
+    linear-gradient(172deg, transparent 32%, color-mix(in srgb, var(--pigment) 15%, transparent)),
+    color-mix(in srgb, var(--pigment) var(--tape-load, 42%), transparent);
+}
+.pin-tape { --pigment: var(--pin-pigment); --tape-load: 64%; }
+[data-theme="dark"] .pin-tape { --mark-print: var(--ink); }
+:root:has(#tape:checked) .css-ink::before, :root:has(#tape:checked) .css-ink::after { content: none; }

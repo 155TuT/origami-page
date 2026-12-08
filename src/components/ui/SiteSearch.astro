@@ -1,18 +1,19 @@
 ---
-import { href, tagAnchor, type PublicEntry } from "../../lib/blog";
-import { groupedTags, searchText } from "../../lib/public-index";
+import { href } from "../../navigation/sections";
+import { entrySummary, entryURL, type PublishedEntry } from "../../publishing/entries";
+import { groupedTags, searchableText, tagAnchor } from "../../publishing/search";
 import ActionLink from "./ActionLink.astro";
 import ContentGroups from "./ContentGroups.astro";
 import SectionHeading from "./SectionHeading.astro";
 import TagList from "./TagList.astro";
 
-interface Props { entries: PublicEntry[]; }
-const { entries } = Astro.props;
+interface Props { entries: PublishedEntry[]; }
+const entries = Astro.props.entries.map(entrySummary);
 const groups = groupedTags(entries);
-const index = entries.map(entry => ({
-  url: entry.url,
-  tags: entry.tags,
-  text: searchText([entry.title, entry.description, ...entry.tags, entry.text].join(" ")),
+const index = Astro.props.entries.map(entry => ({
+  url: entryURL(entry),
+  tags: entry.data.tags,
+  text: searchableText(entry),
 }));
 ---
 <div class="site-search" data-search-index={JSON.stringify(index)}>
@@ -47,7 +48,7 @@ const index = entries.map(entry => ({
 </div>
 
 <script>
-  import { searchText } from "../../lib/public-index";
+  import { searchText } from "../../publishing/search";
 
   function initSearch() {
     const root = document.querySelector<HTMLElement>("[data-search-index]");

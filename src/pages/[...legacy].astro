@@ -1,10 +1,11 @@
 ---
-import { allPosts, href, postURL } from "../lib/blog";
+import { entryURL, readEntries } from "../publishing/entries";
+import { href } from "../navigation/sections";
 
 export async function getStaticPaths() {
-  const posts = await allPosts();
+  const posts = await readEntries("posts");
   const aliases = posts.flatMap(post => post.data.legacyPath
-    ? [{ params: { legacy: post.data.legacyPath }, props: { to: postURL(post) } }]
+    ? [{ params: { legacy: post.data.legacyPath }, props: { to: entryURL(post) } }]
     : []);
   return [
     ...aliases,

@@ -1,8 +1,8 @@
 ---
 import Site from "../../layouts/Site.astro";
 import { PostList } from "../../components/ui";
-import { timelineEntries } from "../../lib/blog";
-const albums = await timelineEntries("album");
+import { timelineEntries } from "../../publishing/timeline";
+const albums = await timelineEntries("albums");
 ---
 <Site title="影集">
   <PostList entries={albums} variant="collection" empty="还没有公开的影集。" />

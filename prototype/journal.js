@@ -1,5 +1,6 @@
-import {Paper} from '../src/lib/fold/paper.js';
-import {createRenderStack} from '../src/lib/fold/render-stack.js';
+import {Paper} from '../src/fold/paper.js';
+import { drawIcon, drawPlate } from './illustrations.js';
+import {createRenderStack} from '../src/fold/render-stack.js';
 
 (() => {
   const space=document.querySelector('#sheet-space');
@@ -72,7 +73,7 @@ import {createRenderStack} from '../src/lib/fold/render-stack.js';
     if (textures.has(key)) return textures.get(key);
     const start=performance.now(), article=sheets[key];
     const plate=article.querySelector('.plate');
-    Paper.drawPlate(plate,plate.dataset.plate);
+    drawPlate(plate,plate.dataset.plate);
     const surface=Paper.drawStock(article.querySelector('.paper-stock'));
     surface.plate=plate;
     surface.buildMs=performance.now()-start;
@@ -337,7 +338,7 @@ import {createRenderStack} from '../src/lib/fold/render-stack.js';
     if (textOnly) return;
     shuttleSource=null; clearFlat();
     retainPages();
-    for (const link of Object.values(links)) Paper.drawIcon(link.querySelector('canvas'));
+    for (const link of Object.values(links)) drawIcon(link.querySelector('canvas'));
     if (flight) { comparable=false; pageSurface(carrier); pageSurface(wanted); measureStage(); paint(); }
     else { pageSurface(active); warmSurfaces(); stack.warm(); }
   }

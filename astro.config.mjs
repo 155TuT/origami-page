@@ -69,6 +69,7 @@ export default defineConfig({
     }),
   },
   output: "static",
+  prerenderConflictBehavior: "error",
   // In dev, allow old paths through Astro's route check so the HTTP redirect can run.
   trailingSlash: process.env.NODE_ENV === "development" ? "ignore" : "never",
   build: { format: "file" },

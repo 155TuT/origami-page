@@ -1,10 +1,10 @@
 ---
-import type { Section } from "../../lib/sections";
-import type { Post } from "../../lib/blog";
+import type { Section } from "../../navigation/sections";
+import type { Ruling } from "../../publishing/entries";
 import PageHeading from "./PageHeading.astro";
 import PaperFooter from "./PaperFooter.astro";
 
-interface Props { title: string; hasContentHeading?: boolean; section?: Section | null; ruling?: Post["data"]["ruling"]; }
+interface Props { title: string; hasContentHeading?: boolean; section?: Section | null; ruling?: Ruling; }
 const { title, hasContentHeading = false, section, ruling = "blank" } = Astro.props;
 ---
 <div class="paper-slot">

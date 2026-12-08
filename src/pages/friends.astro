@@ -1,9 +1,9 @@
 ---
 import Site from "../layouts/Site.astro";
 import { ActionLink, FriendCard, SectionHeading } from "../components/ui";
-import { friends } from "../lib/friends";
-import { contactEmail } from "../lib/profile";
-import { sectionURL } from "../lib/sections";
+import { friends } from "../data/friends";
+import { contactEmail } from "../../site.config";
+import { sectionURL } from "../navigation/sections";
 const groups = [
   { title: "我的朋友", sites: friends.filter(site => site.group === "friends") },
   { title: "我常读的网站", sites: friends.filter(site => site.group === "reading") },

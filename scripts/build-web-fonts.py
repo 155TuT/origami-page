@@ -103,14 +103,17 @@ def build(originals):
             raise ValueError(f"Unexpected source font: {name}")
 
     home = codepoints(ROOT / "src" / name for name in (
-        "pages/index.astro", "lib/profile.ts", "lib/sections.ts", "layouts/Site.astro",
+        "pages/index.astro", "navigation/sections.ts", "layouts/Site.astro",
         "components/ui/SiteHeader.astro", "components/ui/FoldDock.astro",
         "components/ui/PaperFooter.astro", "components/ui/ReadingSettings.astro",
     ))
+    home.update(codepoints([ROOT / "site.config.ts"]))
     digits = range(0x30, 0x3A)
     home.update(digits)
     articles = codepoints(p for p in (ROOT / "src").rglob("*")
                           if p.suffix in {".astro", ".md", ".ts", ".json"})
+    articles.update(codepoints(p for p in (ROOT / "content").rglob("*")
+                               if p.suffix in {".md", ".json"}))
     DEST.mkdir(parents=True, exist_ok=True)
     math = originals / "latinmodern-math.otf"
     math_output = DEST / "latinmodern-math.otf"

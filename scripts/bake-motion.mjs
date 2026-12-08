@@ -6,7 +6,7 @@ import {
 
 const modelIDs = ['crown','paper-boat','kawasaki-rose'];
 const poseFile = id => new URL(`../models/${id}/poses.fold`, import.meta.url);
-const generated = new URL('../src/lib/fold/generated/', import.meta.url);
+const generated = new URL('../src/fold/generated/', import.meta.url);
 const round = n => Math.round(n*10000)/10000;
 const samples = 33;
 

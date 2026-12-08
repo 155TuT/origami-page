@@ -37,9 +37,9 @@ function foldedTopology(id, model) {
   };
 }
 
-await mkdir(new URL("src/lib/fold/generated/", root), { recursive: true });
+await mkdir(new URL("src/fold/generated/", root), { recursive: true });
 execFileSync(process.env.PYTHON || (process.platform === "win32" ? "python" : "python3"), [
-  path("scripts/pack_fold.py"), path("models/crane/poses.fold"), "--out", path("src/lib/fold/generated/crane-data.js"),
+  path("scripts/pack_fold.py"), path("models/crane/poses.fold"), "--out", path("src/fold/generated/crane-data.js"),
 ], { stdio: "inherit" });
 
 if (process.argv.includes("--from-poses")) {

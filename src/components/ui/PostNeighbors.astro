@@ -1,13 +1,13 @@
 ---
-import { postURL, type Post } from "../../lib/blog";
+import { entryURL, type Entry } from "../../publishing/entries";
 
-interface Props { newer?: Post; older?: Post; }
+interface Props { newer?: Entry<"posts">; older?: Entry<"posts">; }
 const { newer, older } = Astro.props;
 ---
 {(newer || older) && (
   <nav class="post-neighbors" aria-label="相邻文章">
-    {newer && <a rel="prev" href={postURL(newer)}><small>← 上一篇</small><strong>{newer.data.title}</strong></a>}
-    {older && <a rel="next" href={postURL(older)}><small>下一篇 →</small><strong>{older.data.title}</strong></a>}
+    {newer && <a rel="prev" href={entryURL(newer)}><small>← 上一篇</small><strong>{newer.data.title}</strong></a>}
+    {older && <a rel="next" href={entryURL(older)}><small>下一篇 →</small><strong>{older.data.title}</strong></a>}
   </nav>
 )}
 

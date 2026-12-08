@@ -1,8 +1,9 @@
 ---
-import { allPosts, entrySlug, postURL } from "../../lib/blog";
+import { entryURL, readEntries } from "../../publishing/entries";
 
 export async function getStaticPaths() {
-  return (await allPosts()).map(post => ({ params: { slug: entrySlug(post) }, props: { to: postURL(post) } }));
+  const posts = await readEntries("posts");
+  return posts.map(post => ({ params: { slug: post.slug }, props: { to: entryURL(post) } }));
 }
 return Astro.redirect(Astro.props.to, 301);
 ---

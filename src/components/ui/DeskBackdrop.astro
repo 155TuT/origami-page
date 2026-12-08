@@ -1,5 +1,5 @@
 ---
-import { href } from "../../lib/blog";
+import { href } from "../../navigation/sections";
 
 const image = import.meta.env.PUBLIC_DESK_IMAGE_URL?.trim();
 const src = image && (/^(?:https?:)?\/\//i.test(image) ? image : href(image));

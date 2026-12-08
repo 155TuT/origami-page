@@ -96,7 +96,7 @@ export async function syncFriends(sites, previous, fetchFeed = fetch) {
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const file = fileURLToPath(new URL("../src/data/friend-updates.json", import.meta.url));
-  const directory = JSON.parse(await readFile(new URL("../src/data/friends.json", import.meta.url), "utf8"));
+  const directory = JSON.parse(await readFile(new URL("../content/friends.json", import.meta.url), "utf8"));
   const previous = JSON.parse(await readFile(file, "utf8"));
   const updates = await syncFriends(directory, previous);
   if (JSON.stringify(updates) !== JSON.stringify(previous)) {

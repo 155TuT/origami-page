@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { Paper } from '../src/lib/fold/paper.js';
-import { sectionFrame, sectionMotion } from '../src/lib/fold/section-motion.js';
+import { Paper } from '../src/fold/paper.js';
+import { sectionFrame, sectionMotion } from '../src/fold/section-motion.js';
 import { projectMesh, token } from './fold-projection.mjs';
 
 // The switch in panel count happens while both pieces of topology cover

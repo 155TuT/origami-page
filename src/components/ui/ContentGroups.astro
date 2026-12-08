@@ -1,16 +1,16 @@
 ---
-import type { PublicEntry } from "../../lib/blog";
+import type { EntrySummary } from "../../publishing/entries";
 import SectionHeading from "./SectionHeading.astro";
 import PostList from "./PostList.astro";
 
-interface Props { entries: PublicEntry[]; }
+interface Props { entries: EntrySummary[]; }
 const { entries } = Astro.props;
-const labels = { work: "作品", post: "文章", album: "影集" } as const;
+const labels = { works: "作品", posts: "文章", albums: "影集" } as const;
 ---
-{Object.entries(labels).map(([kind, label]) => {
-  const matches = entries.filter(entry => entry.kind === kind);
+{Object.entries(labels).map(([collection, label]) => {
+  const matches = entries.filter(entry => entry.collection === collection);
   return matches.length > 0 && (
-    <section data-content-group={kind}>
+    <section data-content-group={collection}>
       <SectionHeading title={label} />
       <PostList entries={matches} />
     </section>

@@ -122,7 +122,7 @@ async function checkLayout(page) {
       bottom: paper.bottom - window.innerHeight,
       inset, topInset: content.top - paper.top, rightInset: paper.right - content.right, bottomInset,
       fullScrollport, fixed, overflowX: sheet.scrollWidth - sheet.clientWidth,
-      footerRow, desktopFilings, footerText,
+      footerRow, desktopFilings, footerText, siteName: document.querySelector(".wordmark strong").textContent,
       footer: document.querySelectorAll("footer").length === 1 && footer.textContent.includes("闽ICP备")
         && footer.textContent.includes("闽公网安备"),
     };
@@ -135,7 +135,8 @@ async function checkLayout(page) {
     layout.fullScrollport && layout.fixed && layout.footerRow && layout.desktopFilings, JSON.stringify(layout));
   if (layout.labelClearance !== undefined) assert.ok(layout.labelClearance >= 1, JSON.stringify(layout));
   assert.deepEqual(layout.footerText.slice(0, 2), ["友链", "RSS"]);
-  assert.match(layout.footerText[2], /^©\d{4} 折间$/u);
+  assert.match(layout.footerText[2], /^©\d{4} /u);
+  assert.equal(layout.footerText[2].slice(6), layout.siteName);
 }
 
 async function delayedTurn(page, link, parallel) {
@@ -262,8 +263,6 @@ async function observeMotion(page) {
   });
 }
 
-const project = "works/fold-journal";
-
 function linkTo(page, path, scope) {
   return page.locator(scope).locator(`a[href="${new URL(path, base).pathname}"]`).first();
 }
@@ -292,7 +291,7 @@ async function checkDockEvidence(page, from, to) {
   await checkDocks(page, to, "page");
 }
 
-async function checkHistoryAndAnchors(page) {
+async function checkHistoryAndAnchors(page, project) {
   const detail = { path: new URL(page.url()).pathname, title: await page.title() };
   const start = await page.locator("#content").evaluate(paper => { paper.scrollTop = 187; return paper.scrollTop; });
   assert.ok(start > 0 && await page.evaluate(() => window.scrollY === 0));
@@ -335,26 +334,45 @@ async function checkArticleHeadings(page) {
   const article = new URL("archives/regex", base);
   const toc = page.getByRole("navigation", { name: "本篇目录" });
   const active = toc.locator('a[aria-current="location"]');
+  const fragment = id => "#" + encodeURIComponent(id);
   const current = async id => {
-    await toc.locator(`a[aria-current="location"][href="#${encodeURIComponent(id)}"]`).waitFor({ state: "attached" });
+    await toc.locator(`a[aria-current="location"][href="${fragment(id)}"]`).waitFor({ state: "attached" });
     assert.equal(await active.count(), 1);
   };
-  const scrollTo = id => page.locator(`[id="${id}"]`).evaluate(heading => heading.scrollIntoView({ block: "start" }));
+  const scrollTo = id => page.evaluate(id => document.getElementById(id).scrollIntoView({ block: "start" }), id);
   const historySize = () => page.evaluate(() => history.length);
 
   await page.goto(article.href);
   await page.evaluate(() => document.fonts.ready);
-  await current("基础");
+  const headings = page.locator("article .prose :is(h2, h3, h4)");
+  const outline = await headings.evaluateAll(nodes => nodes.map(node => ({
+    id: node.id, text: node.textContent.trim(), level: Number(node.tagName.slice(1)),
+  })));
+  const sections = outline.filter(item => item.level <= 3);
+  const links = await toc.getByRole("link").evaluateAll(nodes => nodes.map(node => node.hash));
+  assert.ok(sections.length >= 2, "the long article needs two sections to test reading navigation");
+  assert.deepEqual(links, sections.map(item => fragment(item.id)));
+  assert.ok(outline.every(item => item.id), "every heading needs a bookmark");
+  assert.equal(new Set(outline.map(item => item.id)).size, outline.length, "each heading needs its own bookmark");
+
+  // Exercise the later occurrence of a repeated title whenever the article has one.
+  const bookmarkSection = sections.find((item, i) => sections.slice(0, i).some(previous => previous.text === item.text))
+    ?? sections[Math.floor(sections.length / 2)];
+  const detail = outline.slice(outline.indexOf(sections[0])).find(item => item.level === 4) ?? sections[1];
+  const owner = outline.slice(0, outline.indexOf(detail) + 1).findLast(item => item.level <= 3);
+  const last = sections.at(-1);
+  await current(sections[0].id);
   const originalHistory = await historySize();
-  await scrollTo("对比-1");
-  await current("对比-1");
-  await scrollTo("基本组成");
-  await current("基本语法");
+  await scrollTo(bookmarkSection.id);
+  await current(bookmarkSection.id);
+  await scrollTo(detail.id);
+  await current(owner.id);
   assert.equal(page.url(), article.href);
   assert.equal(await historySize(), originalHistory);
 
-  const heading = page.locator("h4#基本组成");
-  const anchor = page.getByRole("link", { name: "链接到「基本组成」", exact: true });
+  const heading = headings.nth(outline.indexOf(detail));
+  const anchor = page.locator(`.prose .heading-anchor[href="${fragment(detail.id)}"]`);
+  assert.equal(await anchor.getAttribute("aria-label"), `链接到「${detail.text}」`);
   await page.mouse.move(0, 0);
   assert.equal(await anchor.evaluate(node => getComputedStyle(node).opacity), "0");
   await heading.hover();
@@ -362,36 +380,48 @@ async function checkArticleHeadings(page) {
   const headingBox = await heading.boundingBox(), linkBox = await anchor.boundingBox();
   assert.ok(linkBox.x + linkBox.width <= headingBox.x + 1, "place the permalink left of its heading");
   await anchor.click();
-  const shared = new URL("#基本组成", article);
+  const shared = new URL(fragment(detail.id), article);
   await page.waitForURL(shared.href);
-  await current("基本语法");
+  await current(owner.id);
   const linkedHistory = await historySize();
   await page.locator("#content").evaluate(paper => { paper.scrollTop = paper.scrollHeight; });
-  await current("场景");
+  await current(last.id);
   assert.equal(page.url(), shared.href);
   assert.equal(await historySize(), linkedHistory);
 
-  await toc.getByRole("link", { name: "历史", exact: true }).click();
-  await page.waitForURL(new URL("#历史", article).href);
-  await current("历史");
+  const other = sections.find(item => item.id !== detail.id && item.id !== last.id);
+  await toc.locator(`a[href="${fragment(other.id)}"]`).click();
+  await page.waitForURL(new URL(fragment(other.id), article).href);
+  await current(other.id);
   await page.goBack();
   await page.waitForURL(shared.href);
-  await current("场景");
+  await current(last.id);
   await page.goForward();
-  await current("历史");
-  const bookmark = new URL("?via=bookmark#对比-1", article);
+  await current(other.id);
+  const bookmark = new URL("?via=bookmark" + fragment(bookmarkSection.id), article);
   await page.goto(bookmark.href);
   assert.equal(page.url(), bookmark.href);
-  await current("对比-1");
+  await current(bookmarkSection.id);
+  await page.reload();
+  await page.waitForURL(bookmark.href);
+  await current(bookmarkSection.id);
   await linkTo(page, "archives", ".site-nav").click();
   await page.waitForURL(new URL("archives", base).href);
   await page.goBack();
   await page.waitForURL(bookmark.href);
-  await current("对比-1");
+  await current(bookmarkSection.id);
 }
 
-async function checkAuxiliaryPages(page) {
+async function checkAuxiliaryPages(page, project) {
   const searchURL = new URL("search", base);
+  const searchPhrase = await page.locator("article .prose p").first().evaluate(paragraph => {
+    const words = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    while (words.nextNode()) {
+      const text = words.currentNode.textContent.trim();
+      if (text.length >= 4) return text.slice(0, 12);
+    }
+    throw new Error("全文检索回归需要作品正文中一段可搜索的文字");
+  });
   const projectTag = await page.locator("article .tag-list a").first().getAttribute("href");
   assert.equal(new URL(projectTag, base).pathname, searchURL.pathname);
   assert.ok(new URL(projectTag, base).searchParams.get("tag"));
@@ -419,24 +449,31 @@ async function checkAuxiliaryPages(page) {
   await page.keyboard.press("Tab");
   assert.ok(await page.getByRole("searchbox").evaluate(input => input === document.activeElement));
   const input = page.getByRole("searchbox");
-  await input.fill("编程");
-  assert.deepEqual(await page.locator("[data-tag-group]:visible h2").allTextContents(), ["编程与算法"]);
-  await input.fill("ｃ＋＋");
-  const chip = page.locator('[data-tag-name="C++"] a');
+  const group = page.locator("[data-tag-group]").first();
+  const groupName = await group.getAttribute("data-tag-group");
+  await input.fill(groupName);
+  assert.ok(await group.isVisible());
+  // Prefer the punctuation case for NFKC matching when that tag exists.
+  const cpp = page.locator('[data-tag-name="C++"]');
+  const tag = (await cpp.count()) ? cpp : group.locator("[data-tag-name]").first();
+  const tagName = await tag.getAttribute("data-tag-name");
+  const filterText = tagName === "C++" ? "ｃ＋＋" : tagName;
+  await input.fill(filterText);
+  const chip = tag.locator("a");
   await chip.waitFor({state: "visible"});
   const expectedCount = parseInt(await chip.locator("small").innerText(), 10);
   await directTurn(page, chip);
-  assert.equal(new URL(page.url()).searchParams.get("tag"), "C++");
+  assert.equal(new URL(page.url()).searchParams.get("tag"), tagName);
   assert.equal(await page.locator("[data-results] [data-entry-url]").count(), expectedCount);
   await page.goBack();
-  await page.waitForFunction(() => document.querySelector('input[name="q"]')?.value === "ｃ＋＋");
+  await page.waitForFunction(text => document.querySelector('input[name="q"]')?.value === text, filterText);
   await page.goForward();
   await page.waitForFunction(() => !document.querySelector("[data-results]")?.hidden);
-  await input.fill("Amanda Ghassaei");
+  await input.fill(searchPhrase);
   assert.equal(await page.locator("[data-results]:visible").count(), 0);
   await input.press("Enter");
   await linkTo(page, project, "[data-results]").waitFor({state: "visible"});
-  assert.equal(new URL(page.url()).searchParams.get("q"), "Amanda Ghassaei");
+  assert.equal(new URL(page.url()).searchParams.get("q"), searchPhrase);
   await page.reload();
   await linkTo(page, project, "[data-results]").waitFor({state: "visible"});
   await input.fill("no-such-content-fold-qa");
@@ -448,7 +485,7 @@ async function checkAuxiliaryPages(page) {
   assert.equal(await page.locator("[data-entry-url]").count(), 0);
 }
 
-async function checkPublicBoundary(page) {
+async function checkPublicBoundary(page, project) {
   const feed = await page.request.get(new URL("feed.xml", base).href);
   assert.equal(feed.status(), 200);
   const items = await page.evaluate(source => {
@@ -477,6 +514,7 @@ async function run() {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await checkTextureCache(page);
+    const project = await page.locator('.paper-footer a[aria-label$="关于本站"]').getAttribute("href");
     await page.waitForSelector("html[data-enhanced]", { state: "attached" });
     await observeMotion(page);
     const settings = page.locator("[data-settings] summary");
@@ -512,9 +550,9 @@ async function run() {
     await directTurn(page, linkTo(page, project, ".sheet-content"));
     await checkDocks(page, "works", "location");
     await page.setViewportSize({ width: 1000, height: 600 });
-    await checkHistoryAndAnchors(page);
-    await checkAuxiliaryPages(page);
-    await checkPublicBoundary(page);
+    await checkHistoryAndAnchors(page, project);
+    await checkAuxiliaryPages(page, project);
+    await checkPublicBoundary(page, project);
     await page.setViewportSize({ width: 1440, height: 900 });
     await checkArticleHeadings(page);
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
@@ -559,9 +597,17 @@ async function run() {
     await checkDocks(staticPage, "home", "page");
     const profile = staticPage.locator("main article .prose");
     await checkPageTitle(staticPage, false);
-    assert.deepEqual(await profile.locator("h2").allTextContents(), ["经历", "代表项目", "联系方式"]);
-    await linkTo(staticPage, project, "main article .prose").click();
-    await staticPage.waitForURL(new URL(project, base).href);
+    assert.ok(await profile.getByRole("heading", { name: "经历" }).isVisible());
+    assert.ok(await profile.getByRole("heading", { name: "联系方式" }).isVisible());
+    const featured = profile.locator(`a[href^="${new URL("works/", base).pathname}"]`);
+    if (await featured.count()) {
+      assert.ok(await profile.getByRole("heading", { name: "代表项目" }).isVisible());
+      const first = featured.first();
+      const target = new URL(await first.getAttribute("href"), base);
+      await first.click();
+      await staticPage.waitForURL(target.href);
+    }
+    await staticPage.goto(new URL(project, base).href);
     await checkPageTitle(staticPage, true);
     assert.ok(await staticPage.locator("main article .prose p").first().isVisible(), "the work must be readable without scripts");
     await checkDocks(staticPage, "works", "location");
@@ -574,7 +620,8 @@ async function run() {
     await linkTo(staticPage, project, "main details[open]").waitFor({state: "visible"});
     await linkTo(staticPage, "search", ".site-header").click();
     assert.equal(await staticPage.locator("main details[open]").count(), 0);
-    const tag = staticPage.locator("main details").filter({hasText: "折纸"});
+    const workLink = staticPage.locator(`a[href="${new URL(project, base).pathname}"]`);
+    const tag = staticPage.locator("main details").filter({ has: workLink }).first();
     await tag.locator("summary").click();
     await linkTo(staticPage, project, "main details[open]").waitFor({state: "visible"});
     await staticPage.goto(new URL("archives", base).href);

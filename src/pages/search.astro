@@ -1,8 +1,8 @@
 ---
 import Site from "../layouts/Site.astro";
 import { SiteSearch } from "../components/ui";
-import { allPublicEntries } from "../lib/blog";
+import { publishedEntries } from "../publishing/entries";
 ---
 <Site title="全站搜索" current={null}>
-  <SiteSearch entries={await allPublicEntries()} />
+  <SiteSearch entries={await publishedEntries()} />
 </Site>

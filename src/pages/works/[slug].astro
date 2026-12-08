@@ -2,11 +2,12 @@
 import { render } from "astro:content";
 import Site from "../../layouts/Site.astro";
 import { ContentColumns, PostArticle, TableOfContents } from "../../components/ui";
-import { entrySlug, published } from "../../lib/blog";
-import { sectionURL } from "../../lib/sections";
+import { readEntries } from "../../publishing/entries";
+import { sectionURL } from "../../navigation/sections";
 
 export async function getStaticPaths() {
-  return (await published("work")).map(work => ({ params: { slug: entrySlug(work) }, props: { work } }));
+  const works = await readEntries("works");
+  return works.map(work => ({ params: { slug: work.slug }, props: { work } }));
 }
 const { work } = Astro.props;
 const { Content, headings } = await render(work);

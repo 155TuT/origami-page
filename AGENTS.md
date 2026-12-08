@@ -2,6 +2,15 @@
 
 本文件适用于整个仓库。凡涉及界面或样式的工作，包括新增页面、调整现有组件、配色、排版、插图和动效，都必须遵循 [项目 VI](docs/vi-design.md)，并复用 [项目组件库](src/components/ui/index.ts)。
 
+## 作者内容与主题代码
+
+- 写文章到 `content/posts/`，作品到 `content/works/`，影集到 `content/albums/`。有附件时使用 `<slug>/index.md`，把封面、照片和正文插图放在这份稿件旁，用 `./图片名` 引用。纯文字也可以写成 `<slug>.md`。同一栏目中一个 slug 对应一份稿件。字段和示例见 [写作说明](README.md#写一篇文章)。
+- 草稿和草稿图片放在 `content/posts/draft/`。仅在本机开发时提供预览，发布时连同附件移入正式栏目。处理搜索、RSS、跳转和图片兼容地址时只读取公开集合。位于 `public/` 的文件会直接发布。
+- 首页署名、介绍、经历、邮箱、代表作品及页脚指向的站点作品在 [site.config.ts](site.config.ts) 配置。代表作品按配置的标识取集合里的标题和地址。标签分组与友链名录在根目录 `content/`，抓取的友链快照在 `src/data/`。
+- `src/pages/` 的路径决定读者访问的网址。页面负责选取内容与组合组件；集合、字段和图片校验在 [content.config.ts](src/content.config.ts)，内容查询、列表封面和搜索索引按用途放在 `src/publishing/`。订阅只读取摘要等所需字段，正文索引由搜索生成。导航配置与站内地址见 [sections.ts](src/navigation/sections.ts)。
+- 新增内容类型时，沿用已有公开地址、标题锚点、日期旧址和部署子路径。调整内容目录时一并核对字体语料、旧图片地址、站点配置引用和写作说明。回归测试从稿件或页面读取可编辑的标签、项目和查询词。
+- `src/fold/` 只放生产播放器、共享折纸几何与预烘焙帧。离线模型和烘焙入口分别在 `models/`、`scripts/`，仅供原型的绘制放 `prototype/`；原型可以调用共享几何。
+
 ## 修改界面
 
 1. 先按 VI 确定文字角色、表面和交互状态，从 [设计变量](src/styles/tokens.css) 取用配色、字体、字号、字重、间距、圆角与阴影。颜色使用语义变量，并检查浅色、深色两套主题。
@@ -12,7 +21,7 @@
 
 ## 页面层级与栏目图标
 
-- 调整栏目或新增页面前先看[可编辑的页面层级图](docs/page-map.md)，按图安排页面、链接和导航归属。主导航依次为首页、作品集、文章、影集。首页直接呈现个人介绍原稿，保留经历和邮箱的占位文案，代表项目使用正文文字链接。同步维护图、README 与 [一级栏目配置](src/lib/sections.ts)。文章列表用 `/archives`，正文和分类都在该分支内，页面文字统一用「文章」。
+- 调整栏目或新增页面前先看[可编辑的页面层级图](docs/page-map.md)，按图安排页面、链接和导航归属。主导航依次为首页、作品集、文章、影集。首页直接呈现个人介绍原稿，保留经历和邮箱的占位文案，代表项目使用正文文字链接。同步维护图、README 与 [一级栏目配置](src/navigation/sections.ts)。文章列表用 `/archives`，正文和分类都在该分支内，页面文字统一用「文章」。
 - 每个一级栏目通过 `FoldDock` 使用独立配置的实心图和线稿。线稿保留最终折姿的所有可见纸边、内折边与遮挡关系，线宽和明暗主题的描线取 VI 变量。实心图、线稿和飞行末帧共用画框、边距和视角。新模型可复用 [离线可见边提取](scripts/fold-outline.mjs)，将导出的 SVG 随静态素材发布。
 - 作品集、文章和影集列表直接展示各自的条目。分组标签索引、全文检索和标签匹配共用 `/search`，正文标签也链接到该页。草稿入口由作者在本机手动输入 `/archives/draft`。
 - 线稿始终铺在图标底层。停留时当前栏目露出线稿，其余栏目覆盖实心图。跨一级栏目才收纸与展纸。文章列表、分类、正文之间的点击，以及同栏目历史导航，均直接切换内容。
@@ -24,8 +33,10 @@
 - 顶栏与桌面固定在视口，中央纸面保持 60% 视口宽度。整张 `main#content` 是唯一纵向滚动区，原生轨道上接顶栏下沿、下达视口底部。四边共用 `--paper-inset`，上下留白由正文与版权的共同容器承载，随内容滚动。
 - 正文与版权都放在 `Paper` 里面。短页版权靠底，长页版权接在内容末尾。真实备案号和链接在 `PaperFooter` 中统一更新。
 - 折纸始终测量 `.paper-slot` 的完整外框。保留 `data-fold-paper`、`data-ruling`、`data-fold-dock`、`data-fold-solid` 及其测量关系。修改纸面或导航时，同时检查收展、减少动态效果、键盘焦点、目录锚点和历史滚动恢复。
-- 折面从当前主题的 `--surface` 过渡到纸鹤用色。修改 `--crane-paper`、`--crane-shadow`、`--dock-outline-stroke` 或末帧姿态后运行 `npm run bake:folds`。四个模型的折痕与姿态在 `models/<id>/`，打包帧在 `src/lib/fold/generated/`，实心图与线稿在 `public/art/folds/<id>/`，正文插图在 `public/art/illustrations/`。
+- 折面从当前主题的 `--surface` 过渡到纸鹤用色。修改 `--crane-paper`、`--crane-shadow`、`--dock-outline-stroke` 或末帧姿态后运行 `npm run bake:folds`。四个模型的折痕与姿态在 `models/<id>/`，打包帧在 `src/fold/generated/`，实心图与线稿在 `public/art/folds/<id>/`，主题自带的纸鹤、河岸图版在 `public/art/illustrations/`。
 
 ## 验证
 
 运行 `npm run check`、`npm run build`。布局与换页改动还需在生产预览中执行 `node scripts/check-navigation.cjs`。桌面与窄屏分别查看首页、长文和短页，检查明暗主题、四边留白、页脚换行与折纸停靠。运行条件见 [README](README.md)。
+
+调整稿件命名、集合或永久链接时运行 `node --test scripts/content-slugs.test.mjs`。用根路径和 `BASE_PATH=/journal/` 两种构建检查正文、旧书签、随文图片、RSS，以及草稿是否仅在本机开发时可读。

@@ -1,7 +1,7 @@
-import type { FoldPlayer } from "../lib/fold/player";
+import type { FoldPlayer } from "../fold/player";
 import type { TransitionBeforePreparationEvent } from "astro:transitions/client";
 import { installPaperScroll } from "./paper-scroll";
-import { sectionForPath } from "../lib/sections";
+import { sectionForPath } from "../navigation/sections";
 
 type Setting = "theme" | "reduce" | "parallel";
 type Navigation = {
@@ -17,7 +17,7 @@ function installNavigation() {
   const settings: Setting[] = ["theme", "reduce", "parallel"];
   const paperScroll = installPaperScroll();
   let player: FoldPlayer | undefined;
-  let rendererModule: Promise<typeof import("../lib/fold/player") | undefined> | undefined;
+  let rendererModule: Promise<typeof import("../fold/player") | undefined> | undefined;
   let current: Navigation | undefined;
   let keyboard = false;
 
@@ -86,7 +86,7 @@ function installNavigation() {
       try {
         if (!nav.fold) return await load();
         // The model can download during preparation in either mode.
-        rendererModule ??= import("../lib/fold/player").catch(() => undefined);
+        rendererModule ??= import("../fold/player").catch(() => undefined);
         const close = async () => {
           const module = await rendererModule;
           if (!module || !valid() || !nav.fold) return;

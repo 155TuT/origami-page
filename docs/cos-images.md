@@ -12,7 +12,7 @@
 
 1. 在 COS 控制台创建专放公开图片的存储桶。示例地域为广州（`ap-guangzhou`），桶名为 `fold-journal-media`。控制台会在名称后加上账号的 APPID，例如 `fold-journal-media-1250000000`。权限选「公有读私有写」，让读者能打开图片，由获授权的账号上传。[创建存储桶](https://cloud.tencent.com/document/product/436/14106)
 2. 在桶的「域名与传输管理 → 自定义源站域名」添加 `img.example.com`，源站类型选「默认源站」。如果这个子域名已经在供图，先按原对象键迁好旧图，旧文章就能沿用原地址。在腾讯云 DNSPod 添加或更新 CNAME 记录，主机记录填 `img`，记录值填控制台给出的桶域名，例如 `fold-journal-media-1250000000.cos.ap-guangzhou.myqcloud.com`。回到 COS 绑定覆盖 `img.example.com` 的 HTTPS 证书。[配置自定义源站域名与证书](https://cloud.tencent.com/document/product/436/36638)
-3. 打开桶的「文件列表」，建好 `media/posts/learn-of-stylessp/` 目录，上传仓库里《StyleSSP》的 `x1.webp`，存储类型选「标准存储」，权限继承存储桶。这样，对象键就是 `media/posts/learn-of-stylessp/x1.webp`。[仓库中的原图](../public/media/posts/learn-of-stylessp/x1.webp) · [控制台上传文件](https://cloud.tencent.com/document/product/436/14113)
+3. 打开桶的「文件列表」，建好 `media/posts/learn-of-stylessp/` 目录，上传仓库里《StyleSSP》的 `x1.webp`，存储类型选「标准存储」，权限继承存储桶。这样，对象键就是 `media/posts/learn-of-stylessp/x1.webp`。[仓库中的原图](../content/posts/learn-of-stylessp/x1.webp) · [控制台上传文件](https://cloud.tencent.com/document/product/436/14113)
 
 等解析和证书生效，在浏览器无痕窗口打开下面的地址，应当能直接看到帆船。用 PowerShell 查看响应头，状态码应为 `200`，`Content-Type` 应为 `image/webp`。
 
@@ -26,23 +26,23 @@ curl.exe -I "https://img.example.com/media/posts/learn-of-stylessp/x1.webp"
 
 `endpoint` 填桶所在地域的服务地址，广州为 `cos.ap-guangzhou.myqcloud.com`。`acl` 选 `default`，对象继承桶权限。在高级设置中将 `force_path_style` 设为 `false`，让 rclone 用带桶名的域名访问新桶。桶已在控制台建好，`no_check_bucket` 可设为 `true`。[COS 域名规则](https://cloud.tencent.com/document/faq/436/102489) · [rclone S3 参数](https://rclone.org/s3/)
 
-在项目根目录先用 `--dry-run -v` 预览清单，核对目标桶和 `media/` 前缀。第二条命令复制新增或有变化的图片，第三条按本地清单逐项核对远端副本。[复制目录](https://rclone.org/commands/rclone_copy/) · [核对副本](https://rclone.org/commands/rclone_check/)
+在项目根目录按稿件选择图片。以下命令将《StyleSSP》的 WebP 复制到原有对象键。先用 `--dry-run -v` 预览清单，再复制，最后按本地清单逐项核对。友链头像的来源和目标分别为 `public/media/friends/` 和桶内的 `media/friends/`。[复制目录](https://rclone.org/commands/rclone_copy/) · [核对副本](https://rclone.org/commands/rclone_check/)
 
 ```powershell
-rclone copy ./public/media cos:fold-journal-media-1250000000/media --dry-run -v
-rclone copy ./public/media cos:fold-journal-media-1250000000/media --progress
-rclone check ./public/media cos:fold-journal-media-1250000000/media --one-way
+rclone copy ./content/posts/learn-of-stylessp cos:fold-journal-media-1250000000/media/posts/learn-of-stylessp --include "*.webp" --dry-run -v
+rclone copy ./content/posts/learn-of-stylessp cos:fold-journal-media-1250000000/media/posts/learn-of-stylessp --include "*.webp" --progress
+rclone check ./content/posts/learn-of-stylessp cos:fold-journal-media-1250000000/media/posts/learn-of-stylessp --include "*.webp" --one-way
 ```
 
 ## 在文章和影集里引用
 
-核对通过后，把文章正文的图片路径、文章封面的 `cover.src` 和友链的 `avatar` 换成完整 HTTPS 地址。保留文件名的大小写，例如 `media/friends/Azsgw.webp`。文章里的帆船图可以这样写。[文章原稿](../src/content/posts/learn-of-stylessp.md) · [友链数据](../src/data/friends.json)
+核对通过后，把文章正文的图片路径、文章封面的 `cover.src` 和友链的 `avatar` 换成完整 HTTPS 地址。保留文件名的大小写，例如 `media/friends/Azsgw.webp`。文章里的帆船图可以这样写。[文章原稿](../content/posts/learn-of-stylessp/index.md) · [友链数据](../content/friends.json)
 
 ```markdown
 ![StyleSSP 与旧方法把同一张帆船照片转成几何插画的效果对比](https://img.example.com/media/posts/learn-of-stylessp/x1.webp)
 ```
 
-发第一本影集时，可以新建 `src/content/albums/river.md`。把照片上传到桶里的 `albums/river/`，再按观看顺序填写 `photos`。首张照片默认作封面，另选封面时填写 `cover.src` 和 `cover.alt`。
+发第一本影集时，可以新建 `content/albums/river/index.md`。把照片上传到桶里的 `albums/river/`，再按观看顺序填写 `photos`。首张照片默认作封面，另选封面时填写 `cover.src` 和 `cover.alt`。
 
 ```yaml
 ---

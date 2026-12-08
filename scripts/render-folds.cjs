@@ -12,10 +12,10 @@ async function renderFolds(ids, { benchmark = false } = {}) {
     const page = await browser.newPage();
     const files = {
       "/tokens.css": "src/styles/tokens.css",
-      "/paper.js": "src/lib/fold/paper.js",
-      "/section-motion.js": "src/lib/fold/section-motion.js",
-      "/generated/crane-data.js": "src/lib/fold/generated/crane-data.js",
-      "/generated/section-clips.js": "src/lib/fold/generated/section-clips.js",
+      "/paper.js": "src/fold/paper.js",
+      "/section-motion.js": "src/fold/section-motion.js",
+      "/generated/crane-data.js": "src/fold/generated/crane-data.js",
+      "/generated/section-clips.js": "src/fold/generated/section-clips.js",
       "/fold-outline.mjs": "scripts/fold-outline.mjs",
     };
     await page.route("http://paper.test/**", route => {

@@ -1,6 +1,5 @@
 ---
-import type { Post } from "../../lib/blog";
-import { isDraft } from "../../lib/blog";
+import type { CollectionEntry } from "astro:content";
 import AlbumPhoto from "./AlbumPhoto.astro";
 import PageHeading from "./PageHeading.astro";
 import Plate from "./Plate.astro";
@@ -8,15 +7,15 @@ import PostDate from "./PostDate.astro";
 import Prose from "./Prose.astro";
 import TagList from "./TagList.astro";
 
-interface Props { post: Post; }
+interface Props { post: CollectionEntry<"posts" | "works" | "drafts">; }
 const { post } = Astro.props;
-const { title, date, tags, art, cover, category } = post.data;
-const draft = isDraft(post);
+const { title, date, tags, art, cover } = post.data;
+const draft = post.collection === "drafts";
 ---
 <article>
   <PageHeading title={title}>
     <div class="meta">
-      <PostDate date={date} />{draft && category && <span>{category}</span>}
+      <PostDate date={date} />{draft && post.data.category && <span>{post.data.category}</span>}
     </div>
   </PageHeading>
   {cover ? <AlbumPhoto photo={cover} eager /> : art && <Plate art={art} />}

@@ -12,7 +12,7 @@
 
 主导航的四个入口依次是「首页、作品集、文章、影集」。首页从自我介绍正文开始，随后是经历、代表项目与联系方式。项目名称采用带下划线的正文链接。常规布局将图标置于文字左侧。当前栏目使用折纸线稿、墨色文字与一条 2 px 的赤陶色下划线。作品、文章和影集详情各自继承栏目。顶栏工具区并列放置搜索和设置图标。设置入口只显示滑杆，悬停提示和读屏名称均为「阅读设置」。搜索、友链和 404 使用无选中态。[页面层级思维导图](page-map.md)
 
-插图使用细方格、定位十字和有替代文本的图像。正文图版可附中英文图注。封面图与标题并排时用竖线分隔，单栏时改用横线。文章内插图四边有细框。纸鹤与河岸两幅图均使用静态资源。[插图组件](../src/components/ui/Plate.astro)
+主题图版使用细方格、定位十字和带替代文本的静态图像，四边有细框，可附中英文图注。纸鹤与河岸两幅图在 `public/art/illustrations/`；作者自己的封面、正文插图和影集照片随稿保存在根目录 `content/`。[插图组件](../src/components/ui/Plate.astro)
 
 ### 导航线稿与停靠
 
@@ -32,7 +32,7 @@
 | 新栏目展纸 | 从新栏目入口的实心图起飞展开，露出下方的线稿。原栏目此时显示实心图。 |
 | 同栏目、减少动态效果或无脚本阅读 | 目标页直接呈现栏目选中态。栏目子页继承所属图标，辅助页面展示四个实心图。 |
 
-每个一级栏目通过 `model` 选择动画与同名导航素材目录。四个目录都包含 `solid.png` 和 `outline.svg`。实心图、线稿与动画末帧共享终姿、取景和光学边距。组件把线稿 SVG 作为遮罩，线色由主题变量控制。[栏目配置](../src/lib/sections.ts) · [FoldDock 组件](../src/components/ui/FoldDock.astro)
+每个一级栏目通过 `model` 选择动画与同名导航素材目录。四个目录都包含 `solid.png` 和 `outline.svg`。实心图、线稿与动画末帧共享终姿、取景和光学边距。组件把线稿 SVG 作为遮罩，线色由主题变量控制。[栏目配置](../src/navigation/sections.ts) · [FoldDock 组件](../src/components/ui/FoldDock.astro)
 
 线稿在制作素材时按遮挡关系裁出可见纸边。修改造型、纸色或线宽后统一运行 `npm run bake:folds`。导出器用播放器读取打包后的最后一帧，在同一 39 × 32 px 画框中渲染实心图、裁出折边。王冠保留前方冠尖的竖脊、侧尖的双层纸缘和后尖之间的冠口。报纸船拉开船身，玫瑰沿花心旋开外瓣。[可见边提取](../scripts/fold-outline.mjs) · [四栏烘焙入口](../scripts/bake-folds.mjs) · [终帧导出器](../scripts/render-folds.cjs) · [生产预览换页实录](vi/fold-navigation.webp)
 
@@ -64,7 +64,7 @@
 
 纸边和列表使用 1 px 实线。选型原型中样张的错位纸边用 `--shadow-cover`，中央纸张用 `--shadow-sheet`，浮起的阅读设置用 `--shadow-panel`。主操作圆角 2 px，设置面板为 4 px。正文页通过标题、细线和空白分区。
 
-根元素的 `data-theme` 切换整套配色。收纸时，折面从当前主题的 `--surface` 逐渐过渡到纸鹤的赤陶色，展开时沿原路径回到纸色。Canvas 2D 和 WebGL2 共用两端的颜色。所有正式页面和本地草稿默认使用空白纸（`ruling: blank`）。收展时，空白纸以折面受光和遮挡表现折痕，展开后回到均匀纸色。页面可通过 `ruling: ruled` 或 `ruling: grid` 选用横线纸或方格纸。这两种纸面的横线、方格、预印折痕和高光分别使用 `--fold-rule`、`--fold-grid`、`--fold-score`、`--fold-highlight`。[纸张材质与模型](../src/lib/fold/paper.js)
+根元素的 `data-theme` 切换整套配色。收纸时，折面从当前主题的 `--surface` 逐渐过渡到纸鹤的赤陶色，展开时沿原路径回到纸色。Canvas 2D 和 WebGL2 共用两端的颜色。所有正式页面和本地草稿默认使用空白纸（`ruling: blank`）。收展时，空白纸以折面受光和遮挡表现折痕，展开后回到均匀纸色。页面可通过 `ruling: ruled` 或 `ruling: grid` 选用横线纸或方格纸。这两种纸面的横线、方格、预印折痕和高光分别使用 `--fold-rule`、`--fold-grid`、`--fold-score`、`--fold-highlight`。[纸张材质与模型](../src/fold/paper.js)
 
 ### 再生纸纹与透明纹样
 
@@ -148,14 +148,14 @@ Markdown 正文的一至六级标题各有一个原生链接。鼠标移到标�
 | 分栏与旁注 | `ContentColumns`、`Sidebar`、`TableOfContents` | 正文进默认插槽，侧栏进 `aside` 插槽。文章传 Markdown 标题生成二、三级目录，当前章节随纸面滚动更新 |
 | 页名与分组 | `PageHeading`、`SectionHeading` | 详情模板用 `PageHeading` 显示内容名称，在 `Site` 声明 `hasContentHeading`。其余页面由 `Paper` 输出仅读屏可见的页名。分组使用小字组名，单组友链的组名仅读屏可见 |
 | 链接与操作 | `ActionLink`、`ActionRow` | 普通文字链接使用默认变体，主要阅读入口使用 `variant="primary"`。可选箭头属于装饰，操作含义由可见文字给出 |
-| 插图与日期 | `Plate`、`PostDate` | 插图支持 `cover`、`article` 两种变体。日期用 `time` 元素保留标准值与印刷格式，文章列表传 `clock` 显示时钟 |
+| 插图与日期 | `Plate`、`PostDate` | 正文主题图版展示插图与图注。日期用 `time` 元素保留标准值与印刷格式，文章列表传 `clock` 显示时钟 |
 | 文章与索引 | `PostList`、`PostArticle`、`Prose`、`TagList`、`PostNeighbors` | 栏目列表分别使用 `articles` 和 `collection` 时间线，搜索结果用 `compact`。列表内标签用 `inline`，文末用 `article`，标签索引带内容项数。文章把 Markdown 正文传给 `PostArticle`，自定义长文可用 `Prose` |
 | 影集照片 | `AlbumPhoto` | 照片按作者给定的顺序逐张展示 |
 | 查询与友链 | `ContentGroups`、`SiteSearch`、`FriendCard` | 搜索初始界面复用 `SectionHeading` 与 `TagList` 展示分组标签。点选标签或提交全文查询后，命中内容按作品、文章、影集分组。友链标题旁可配原站头像，作者荐读与对方的新文章仅在有资料时呈现 |
 
 ## 动效、键盘与验证
 
-折纸以整张可见纸面的外框为起点。仅当起点与终点属于不同的一级栏目时收展，收纸与展纸各 1160 ms。正文和版权跟随平纸淡出与恢复。从作品集点进项目、从文章读相邻文章、从影集目录打开一册，以及涉及辅助页面的跳转，都直接换内容。返回与前进遵循同一规则，并按历史条目恢复纸内位置。选择「减少动态效果」后，跨栏目也直接换页。[换页逻辑](../src/scripts/navigation.ts) · [折叠播放器](../src/lib/fold/player.ts) · [滚动恢复](../src/scripts/paper-scroll.ts)
+折纸以整张可见纸面的外框为起点。仅当起点与终点属于不同的一级栏目时收展，收纸与展纸各 1160 ms。正文和版权跟随平纸淡出与恢复。从作品集点进项目、从文章读相邻文章、从影集目录打开一册，以及涉及辅助页面的跳转，都直接换内容。返回与前进遵循同一规则，并按历史条目恢复纸内位置。选择「减少动态效果」后，跨栏目也直接换页。[换页逻辑](../src/scripts/navigation.ts) · [折叠播放器](../src/fold/player.ts) · [滚动恢复](../src/scripts/paper-scroll.ts)
 
 用 Tab 可以进入「跳到正文」、导航、设置和纸面。键盘切换页面后，焦点落在带页名的正文区域，再按 Tab 可进入其中的首个操作。键盘焦点使用 2 px 强调色轮廓。正文链接带下划线，导航以文字和下划线标出当前栏目，开关通过圆点位置与选中状态表达变化。文章、目录、版权和普通链接都随静态 HTML 输出。
 
