@@ -70,7 +70,7 @@ def save_woff(task):
 
         # Give derivatives distinct internal names while preserving the
         # original copyright, designer and licence records.
-        internal = "Fold Journal " + filename.removesuffix(".woff2")
+        internal = "155TuT " + filename.removesuffix(".woff2")
         ps = internal.replace(" ", "")
         for record in font["name"].names:
             if record.nameID in (1, 3, 4, 6, 16, 18, 21, 25):

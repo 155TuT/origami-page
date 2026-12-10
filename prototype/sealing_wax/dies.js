@@ -24,7 +24,7 @@ const WaxDie = (() => {
   };
 
   function sealText(value) {
-    return [...value.trim()].slice(0, 4).join("") || "FJ";
+    return [...value.trim()].slice(0, 4).join("") || "手记";
   }
 
   function lettering(value) {

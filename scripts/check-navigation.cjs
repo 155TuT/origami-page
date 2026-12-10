@@ -594,6 +594,13 @@ async function run() {
     const staticPage = await browser.newPage({ javaScriptEnabled: false });
     assert.equal((await staticPage.request.get(new URL("about", base).href, { maxRedirects: 0 })).status(), 404);
     await staticPage.goto(base.href);
+    const defaultIcon = new URL("favicon.ico", base);
+    const tabIcon = new URL(await staticPage.locator('head link[rel~="icon"]').getAttribute("href"), base);
+    tabIcon.search = "";
+    assert.equal(tabIcon.href, defaultIcon.href);
+    const iconResponse = await staticPage.request.get(defaultIcon.href);
+    assert.equal(iconResponse.status(), 200);
+    assert.deepEqual((await iconResponse.body()).subarray(0, 4), Buffer.from([0, 0, 1, 0]), "expected an ICO file");
     await checkDocks(staticPage, "home", "page");
     const profile = staticPage.locator("main article .prose");
     await checkPageTitle(staticPage, false);
@@ -601,7 +608,7 @@ async function run() {
     assert.ok(await profile.getByRole("heading", { name: "联系方式" }).isVisible());
     const featured = profile.locator(`a[href^="${new URL("works/", base).pathname}"]`);
     if (await featured.count()) {
-      assert.ok(await profile.getByRole("heading", { name: "代表项目" }).isVisible());
+      assert.ok(await profile.getByRole("heading", { name: "代表作品" }).isVisible());
       const first = featured.first();
       const target = new URL(await first.getAttribute("href"), base);
       await first.click();

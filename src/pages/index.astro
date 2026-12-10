@@ -6,7 +6,7 @@ import { configuredWork, entryURL } from "../publishing/entries";
 
 const featuredWorks = await Promise.all(profile.featuredWorks.map(configuredWork));
 ---
-<Site title={profile.name || "关于我"} description={profile.introduction}>
+<Site description={profile.introduction}>
   <article>
     <Prose>
       {profile.name && <p>{profile.name}</p>}
@@ -15,7 +15,7 @@ const featuredWorks = await Promise.all(profile.featuredWorks.map(configuredWork
       {profile.experience.length ? profile.experience.map(item => (
         <p><strong>{item.title}</strong> · {item.period}{item.description && <><br />{item.description}</>}</p>
       )) : <p>暂无公开经历。</p>}
-      {featuredWorks.length > 0 && <h2>代表项目</h2>}
+      {featuredWorks.length > 0 && <h2>代表作品</h2>}
       {featuredWorks.map(work => <p><a href={entryURL(work)}>{work.data.title}</a></p>)}
       <h2 id="contact">联系方式</h2>
       {contactEmail ? <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p> : <p>邮箱暂未公开。</p>}

@@ -148,6 +148,7 @@ summary { cursor: pointer; padding: 5px 0 5px 8px; }
   .desk-heading { margin: 18px 4vw 0; }
 }
 @media (max-width: 500px) {
+  .masthead { flex-wrap: wrap; }
   .desk-issue, .speed-label { display: none; }
   .stage { padding: 25px 0; }
   .desk-controls { font-size: 11px; margin-bottom: 12px; width: calc(100% - 28px); gap: 5px; }

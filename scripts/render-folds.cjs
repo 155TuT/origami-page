@@ -1,5 +1,6 @@
 // Print every dock from the same final sampled pose that the player displays.
 const { chromium } = require("playwright");
+const { execFileSync } = require("node:child_process");
 const { mkdir, readFile, writeFile } = require("node:fs/promises");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
@@ -35,6 +36,10 @@ async function renderFolds(ids, { benchmark = false } = {}) {
       await mkdir(dir, { recursive: true });
       await writeFile(path.join(dir, "solid.png"), Buffer.from(print.solid.split(",")[1], "base64"));
       await writeFile(path.join(dir, "outline.svg"), print.outline);
+      if (id === "crane") {
+        const python = process.env.PYTHON || (process.platform === "win32" ? "python" : "python3");
+        execFileSync(python, [path.join(__dirname, "render-favicon.py")], { stdio: "inherit" });
+      }
       if (print.plate) {
         const plates = path.join(root, "public/art/illustrations");
         await mkdir(plates, { recursive: true });

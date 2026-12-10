@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { DeskBackdrop, FoldStage, Paper, SiteHeader } from "../components/ui";
-import { siteName } from "../../site.config";
+import { siteHandle, siteName } from "../../site.config";
 import type { Ruling } from "../publishing/entries";
 import { href, pagePath, sectionForPath, type Section } from "../navigation/sections";
 import initialPreferences from "../scripts/initial-preferences.js?raw";
@@ -16,7 +16,7 @@ interface Props {
 }
 const { title, hasContentHeading = false, description = siteName + "，收录个人作品、文章和摄影集。",
   current = sectionForPath(Astro.url.pathname), ruling } = Astro.props;
-const documentTitle = title ? title + " · " + siteName : siteName + " · Fold Journal";
+const documentTitle = title ? title + " · " + siteName : siteName + " · " + siteHandle;
 const canonical = Astro.site && new URL(pagePath(Astro.url.pathname), Astro.site);
 ---
 <!doctype html>
@@ -31,7 +31,7 @@ const canonical = Astro.site && new URL(pagePath(Astro.url.pathname), Astro.site
     <meta property="og:description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title={siteName} href={href("feed.xml")} />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href={href("favicon.ico?v=crane")} />
     <title>{documentTitle}</title>
     <script is:inline set:html={initialPreferences}></script>
     <style id="desk-texture" is:inline transition:persist="desk-texture"></style>

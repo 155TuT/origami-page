@@ -57,7 +57,7 @@ import {createRenderStack} from '../src/fold/render-stack.js';
       if (on) links[key].setAttribute('aria-current','page'); else links[key].removeAttribute('aria-current');
     }
     document.querySelector('#margin-page').textContent='PLATE '+String(pages.indexOf(page)+1).padStart(2,'0');
-    document.title=titles[page]+' · 折间 Fold Journal';
+    document.title=titles[page]+' · 少年漫症候群 155TuT';
   }
   function retainPages(first,second) {
     for (const [key,surface] of textures) {

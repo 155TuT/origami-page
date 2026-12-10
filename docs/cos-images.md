@@ -1,6 +1,6 @@
-# 折间的腾讯云 COS 图床
+# 少年漫症候群的腾讯云 COS 图床
 
-折间计划在腾讯云统一管理域名、DNS 解析和图床。现有文章配图和友链头像随站点从 `public/media/` 发布。迁移时保留目录和文件名，在原路径前加上图片子域名。下文以广州地域为例，操作时换成自己的域名、桶名和地域。
+本站计划在腾讯云统一管理域名、DNS 解析和图床。文章配图与稿件一起保存在 `content/posts/`，友链头像保存在 `public/media/friends/`。迁移时保留目录和文件名，在原路径前加上图片子域名。下文以广州地域为例，操作时换成自己的域名、桶名和地域。
 
 ## 准备域名和备案
 
@@ -10,8 +10,8 @@
 
 ## 用一张文章插图接通图床
 
-1. 在 COS 控制台创建专放公开图片的存储桶。示例地域为广州（`ap-guangzhou`），桶名为 `fold-journal-media`。控制台会在名称后加上账号的 APPID，例如 `fold-journal-media-1250000000`。权限选「公有读私有写」，让读者能打开图片，由获授权的账号上传。[创建存储桶](https://cloud.tencent.com/document/product/436/14106)
-2. 在桶的「域名与传输管理 → 自定义源站域名」添加 `img.example.com`，源站类型选「默认源站」。如果这个子域名已经在供图，先按原对象键迁好旧图，旧文章就能沿用原地址。在腾讯云 DNSPod 添加或更新 CNAME 记录，主机记录填 `img`，记录值填控制台给出的桶域名，例如 `fold-journal-media-1250000000.cos.ap-guangzhou.myqcloud.com`。回到 COS 绑定覆盖 `img.example.com` 的 HTTPS 证书。[配置自定义源站域名与证书](https://cloud.tencent.com/document/product/436/36638)
+1. 在 COS 控制台创建专放公开图片的存储桶。示例地域为广州（`ap-guangzhou`），桶名为 `155tut-media`。控制台会在名称后加上账号的 APPID，例如 `155tut-media-1250000000`。权限选「公有读私有写」，让读者能打开图片，由获授权的账号上传。[创建存储桶](https://cloud.tencent.com/document/product/436/14106)
+2. 在桶的「域名与传输管理 → 自定义源站域名」添加 `img.example.com`，源站类型选「默认源站」。如果这个子域名已经在供图，先按原对象键迁好旧图，旧文章就能沿用原地址。在腾讯云 DNSPod 添加或更新 CNAME 记录，主机记录填 `img`，记录值填控制台给出的桶域名，例如 `155tut-media-1250000000.cos.ap-guangzhou.myqcloud.com`。回到 COS 绑定覆盖 `img.example.com` 的 HTTPS 证书。[配置自定义源站域名与证书](https://cloud.tencent.com/document/product/436/36638)
 3. 打开桶的「文件列表」，建好 `media/posts/learn-of-stylessp/` 目录，上传仓库里《StyleSSP》的 `x1.webp`，存储类型选「标准存储」，权限继承存储桶。这样，对象键就是 `media/posts/learn-of-stylessp/x1.webp`。[仓库中的原图](../content/posts/learn-of-stylessp/x1.webp) · [控制台上传文件](https://cloud.tencent.com/document/product/436/14113)
 
 等解析和证书生效，在浏览器无痕窗口打开下面的地址，应当能直接看到帆船。用 PowerShell 查看响应头，状态码应为 `200`，`Content-Type` 应为 `image/webp`。
@@ -29,9 +29,9 @@ curl.exe -I "https://img.example.com/media/posts/learn-of-stylessp/x1.webp"
 在项目根目录按稿件选择图片。以下命令将《StyleSSP》的 WebP 复制到原有对象键。先用 `--dry-run -v` 预览清单，再复制，最后按本地清单逐项核对。友链头像的来源和目标分别为 `public/media/friends/` 和桶内的 `media/friends/`。[复制目录](https://rclone.org/commands/rclone_copy/) · [核对副本](https://rclone.org/commands/rclone_check/)
 
 ```powershell
-rclone copy ./content/posts/learn-of-stylessp cos:fold-journal-media-1250000000/media/posts/learn-of-stylessp --include "*.webp" --dry-run -v
-rclone copy ./content/posts/learn-of-stylessp cos:fold-journal-media-1250000000/media/posts/learn-of-stylessp --include "*.webp" --progress
-rclone check ./content/posts/learn-of-stylessp cos:fold-journal-media-1250000000/media/posts/learn-of-stylessp --include "*.webp" --one-way
+rclone copy ./content/posts/learn-of-stylessp cos:155tut-media-1250000000/media/posts/learn-of-stylessp --include "*.webp" --dry-run -v
+rclone copy ./content/posts/learn-of-stylessp cos:155tut-media-1250000000/media/posts/learn-of-stylessp --include "*.webp" --progress
+rclone check ./content/posts/learn-of-stylessp cos:155tut-media-1250000000/media/posts/learn-of-stylessp --include "*.webp" --one-way
 ```
 
 ## 在文章和影集里引用

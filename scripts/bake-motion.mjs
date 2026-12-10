@@ -47,7 +47,7 @@ function sampleModel(id, mesh, elevation) {
     }
   }
   return {
-    file_spec:1.1, file_creator:'Fold Journal', file_classes:['singleModel'], file_title:id,
+    file_spec:1.1, file_creator:'155TuT', file_classes:['singleModel'], file_title:id,
     'foldJournal:packetEnd':packetEnd, 'foldJournal:formFrame':samples,
     ...frames[0], file_frames:frames.slice(1),
   };

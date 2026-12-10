@@ -10,7 +10,7 @@
 
 | 栏目与图样 | 折姿依据 |
 | --- | --- |
-| 首页 · 千纸鹤 | 传统折鹤的鸟形基础、窄长的颈尾与两片大翼。实心和线稿取自折间纸鹤的收纸末帧。[Web Japan 传统折图](https://web-japan.org/kidsweb/virtual/origami/exploring02f.html) · [国际鹤类基金会实物示范](https://savingcranes.org/origami-cranes/) |
+| 首页 · 千纸鹤 | 传统折鹤的鸟形基础、窄长的颈尾与两片大翼。实心和线稿取自本站纸鹤的收纸末帧。[Web Japan 传统折图](https://web-japan.org/kidsweb/virtual/origami/exploring02f.html) · [国际鹤类基金会实物示范](https://savingcranes.org/origami-cranes/) |
 | 作品集 · 四角王冠 | 单张方纸撑成的四角冠身，正面的折脊贯通冠尖与底边，侧面保留叠边。王冠以 30° 仰角观察，从俯视方向逆时针转 10°，居中缩至 73%。[折纸王子的视频示范](https://www.youtube.com/watch?v=P4gDGANNtBo) |
 | 作品集备选 · 纸剪刀 | 半田丈直设计，Gilad Aharoni 的单张方纸实折。剪口微张，大小不同的多边形指孔和重叠的剪刃都能从正面看见。[两次出版记录与实折照片](https://www.giladorigami.com/origami-database/Scissors%2BTakenao%2BHanda) |
 | 文章首选 · 报纸船 | 一张长方纸先折成纸帽，再拉开两端，露出中央三角峰。Billings Farm & Museum 将折好的报纸船与 Kauffman、Farrell 1957 年的折图并列，能对照折峰和前后船舷。[博物馆实物与图录](https://billingsfarm.org/wp-content/uploads/2020/04/Billings-Craft-Newspaper_dwnld.pdf#page=2) · [乌得勒支大学实折](https://webspace.science.uu.nl/~bodla101/d.origami/traditional/boat.html) |

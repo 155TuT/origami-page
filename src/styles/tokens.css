@@ -64,6 +64,7 @@
   --text-section: 26px;
   --text-brand: 30px;
   --text-brand-latin: 18px;
+  --brand-latin-offset: .15em;
   --text-nav: var(--text-ui);
   --text-post-title: clamp(20px, 1.8vw, 26px);
   --text-title: clamp(28px, 3.42vw, 59px);
@@ -156,6 +157,9 @@
   :root { --text-deck: var(--text-body); }
 }
 
-@media (max-width: 355px) {
-  :root { --text-brand-latin: 12px; }
+@media (max-width: 448px) {
+  :root {
+    --text-brand: clamp(15px, calc(7vw - 7.5px), 24px);
+    --text-brand-latin: clamp(12px, 3.35vw, 15px);
+  }
 }

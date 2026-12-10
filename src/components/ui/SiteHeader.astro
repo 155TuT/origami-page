@@ -1,5 +1,5 @@
 ---
-import { siteName } from "../../../site.config";
+import { siteHandle, siteName } from "../../../site.config";
 import { href, pagePath, sections, type Section } from "../../navigation/sections";
 import FoldDock from "./FoldDock.astro";
 import ReadingSettings from "./ReadingSettings.astro";
@@ -12,7 +12,7 @@ const currentPath = pagePath(Astro.url.pathname);
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href={href()} aria-label={siteName + "首页"}>
-      <strong>{siteName}</strong><i lang="en">Fold Journal</i>
+      <strong>{siteName}</strong><i lang="en">{siteHandle}</i>
     </a>
     <div class="header-tools">
       <a class="search-link" href={href("search")} aria-label="全站搜索" title="全站搜索">
@@ -69,7 +69,11 @@ const currentPath = pagePath(Astro.url.pathname);
     white-space: nowrap;
   }
   .wordmark strong { font: var(--weight-heading) var(--text-brand)/1 var(--serif); letter-spacing: -.065em; }
-  .wordmark i { font: italic var(--text-brand-latin)/1 var(--latin-serif); color: var(--muted); }
+  .wordmark i {
+    font: italic var(--text-brand-latin)/1 var(--latin-serif);
+    color: var(--muted);
+    transform: translateY(var(--brand-latin-offset));
+  }
   .header-tools {
     grid-area: tools;
     display: flex;
@@ -137,7 +141,7 @@ const currentPath = pagePath(Astro.url.pathname);
       line-height: 1.2;
     }
   }
-  @media (max-width: 355px) {
+  @media (max-width: 448px) {
     .wordmark, .header-tools { gap: var(--space-1); }
   }
 </style>

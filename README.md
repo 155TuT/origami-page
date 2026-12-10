@@ -1,8 +1,8 @@
-# 折间 · Fold Journal
+# 少年漫症候群 · 155TuT
 
-用 Astro、TypeScript 和 Markdown 构建的静态个人站。首页是作者的个人介绍，顶栏可进入作品集、文章和影集。作品、文章和整本影集共用标签、搜索和 RSS，各自有可分享的正式地址。页脚左侧同排显示友链、RSS 和版权，点击「©年份 折间」可阅读关于本站的项目详情。[可编辑的页面层级图](docs/page-map.md)
+少年漫症候群（155TuT）的个人博客，使用 Astro、TypeScript 和 Markdown 构建。首页是作者的个人介绍，顶栏可进入作品集、文章和影集。作品、文章和整本影集共用标签、搜索和 RSS，各自有可分享的正式地址。页脚左侧同排显示友链、RSS 和版权，点击「©年份 少年漫症候群」可阅读《本站》，了解博客的设计与制作。[可编辑的页面层级图](docs/page-map.md)
 
-日常写作从 [content/](content/) 开始，个人资料和首页代表项目在 [site.config.ts](site.config.ts) 修改。
+日常写作从 [content/](content/) 开始，个人资料和首页代表作品在 [site.config.ts](site.config.ts) 修改。
 
 ## 本地运行
 
@@ -46,9 +46,9 @@ cover:
 
 ## 作品、影集与个人资料
 
-- 在 `content/works/` 添加带标题、摘要、日期和标签的 Markdown。站点自身的案例在 `/works/fold-journal`，可从页脚版权或个人介绍正文中的「折间」链接打开。
+- 在 `content/works/` 添加带标题、摘要、日期和标签的 Markdown。《本站》记录博客的设计与制作，可从首页的「本站」文字链接或页脚版权进入，地址为 `/works/fold-journal`。
 - 在 `content/albums/<slug>/index.md` 添加一本影集，按观看顺序在 `photos` 中填写至少一张照片，每张含 `src`、`alt` 和可选的 `caption`。首张照片默认作封面，也可用 `cover` 另选。每册发布到 `/albums/<slug>`。本地照片放在稿件旁，使用 `./01.webp`；上传到 COS 的照片填完整 HTTPS 地址。[COS 图床配置与迁移](docs/cos-images.md)
-- 在 [site.config.ts](site.config.ts) 填写署名、自我介绍、经历和邮箱。把作品标识按展示顺序填入 `profile.featuredWorks`，如 `["fold-journal"]`，首页会从作品稿件读取标题。页脚的「关于本站」由 `siteWork` 指定。经历和邮箱留空时分别显示「暂无公开经历」和「邮箱暂未公开」。环境变量 `PUBLIC_CONTACT_EMAIL` 可覆盖配置里的邮箱，友链页的「联系我」指向首页的联系方式。
+- 在 [site.config.ts](site.config.ts) 设置中文站名 `siteName`、英文署名 `siteHandle`、自我介绍、经历和邮箱。首页的署名取自这两个名字，浏览器标题显示为「少年漫症候群 · 155TuT」。把作品标识按展示顺序填入 `profile.featuredWorks`，如 `["fold-journal"]`，首页会从作品稿件读取标题。页脚的「关于本站」由 `siteWork` 指定。经历和邮箱留空时分别显示「暂无公开经历」和「邮箱暂未公开」。环境变量 `PUBLIC_CONTACT_EMAIL` 可覆盖配置里的邮箱，友链页的「联系我」指向首页的联系方式。
 - 友链名录在 `content/friends.json`。每条填写分组 `group`（`friends` 或 `reading`）、站名 `name`、主页 `url`、推荐语 `note` 与手选文章 `picks`（每篇含 `title`、`url`）。用 `feed` 指定 RSS/Atom 地址，也可以用 `latest` 手填最新文章及可选日期 `date`。`npm run sync:friends` 从对方的订阅源同步最新一篇文章，构建时也会同步。`src/data/friend-updates.json` 保存成功结果。保留此快照即可在后续构建遇到源站离线时继续展示。
 - 正式部署时将 `SITE_URL` 设为站点源地址。`/feed.xml` 在每次构建时收录已发布的作品、文章和影集，并使用含部署前缀的绝对链接。
 
@@ -90,7 +90,7 @@ PUBLIC_DESK_IMAGE_URL=art/bamboo.webp
 
 顶栏依次使用千纸鹤、四角王冠、报纸船和川崎玫瑰。每栏的 `model` 对应同名素材目录，内含实心图 `solid.png` 和可见折边线稿 `outline.svg`。四个停靠画框均为 39 × 32 px。王冠和玫瑰在框内居中缩至各自原尺寸的 73%。王冠从俯视方向逆时针转 10°，让前后冠尖错开。跨栏目时用当前模型收纸，用目标模型展纸。修改模型后运行 `npm run bake:folds`，从姿态母版生成运行时动画，再从同一终帧导出四栏静态图。[模型目录与预烘焙步骤](models/README.md) · [栏目配置](src/navigation/sections.ts) · [通用可见边提取](scripts/fold-outline.mjs) · [停靠规则与实录](docs/vi-design.md#导航线稿与停靠)
 
-需要复查换页时，可在生产预览运行期间执行 `node scripts/check-navigation.cjs`。此开发工具使用可选的 `playwright` 包和本机 Chrome，设置 `ORIGAMI_BROWSER=edge` 可改用本机 Edge，`ORIGAMI_URL` 可指向其他预览地址。回归覆盖背景缓存、导航线稿与实心图交接、跨栏目收展、同栏目直达、标题链接、目录随滚动高亮和历史滚动恢复，以及桌面和窄屏下的纸边与版权位置。
+需要复查换页时，可在生产预览运行期间执行 `node scripts/check-navigation.cjs`。此开发工具使用可选的 `playwright` 包和本机 Chrome，设置 `ORIGAMI_BROWSER=edge` 可改用本机 Edge，`ORIGAMI_URL` 可指向其他预览地址。回归覆盖标签页图标地址与 ICO 文件、背景缓存、导航线稿与实心图交接、跨栏目收展、同栏目直达、标题链接、目录随滚动高亮和历史滚动恢复，以及桌面和窄屏下的纸边与版权位置。
 
 ## 设计规范与组件库
 
@@ -111,6 +111,7 @@ PUBLIC_DESK_IMAGE_URL=art/bamboo.webp
 | `src/scripts/navigation.ts` | 路由生命周期、导航取消、偏好和键盘焦点 |
 | `src/fold/` | 读入 `generated/` 的姿态帧，控制收展时序与 Canvas 2D、WebGL2 绘制 |
 | `public/art/folds/`、`public/art/illustrations/` | 各模型的导航实心图和线稿，以及主题自带的插图 |
+| `public/favicon.ico` | 标签页使用的千纸鹤。更新首页折纸后随烘焙导出，包含 16、32、48 px 三档 |
 | `models/`、`scripts/bake-folds.mjs` | 四款模型各自的折痕与姿态母版，以及统一的离线烘焙入口 |
 
 ## 原型实验

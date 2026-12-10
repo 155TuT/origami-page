@@ -33,7 +33,7 @@ async function trial(engine, styles, scripts) {
       const start = performance.now();
       // The live page retains the controller so it can recolor and replace the die.
       const seal = window.benchSeal = mountWaxSeal(button);
-      const actual = await seal.update({ engine: mode, color: "#802632", die: "lily", text: "FJ" });
+      const actual = await seal.update({ engine: mode, color: "#802632", die: "lily", text: "手记" });
       if (actual !== mode) throw new Error("Renderer unavailable: " + mode);
       const submitted = performance.now() - start;
       await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));

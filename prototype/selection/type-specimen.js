@@ -39,7 +39,7 @@
     <div class="type-workbench">
       <article class="type-sheet" aria-label="中英混排样张">
         <header class="type-masthead">
-          <div><strong>折间</strong> <i lang="en">Fold Journal</i></div>
+          <div><strong>少年漫症候群</strong> <i lang="en">155TuT</i></div>
           <span aria-hidden="true"><svg><use href="#ph-magnifying-glass"></use></svg><svg><use href="#ph-sliders-horizontal"></use></svg></span>
         </header>
         <div class="type-prose">
@@ -73,7 +73,7 @@
     <fieldset class="type-latin-list" aria-labelledby="type-latin-heading">${latin.map(face => `
       <label style="--type-en: 'Sample ${face.id}'">
         <span class="type-latin-name"><input type="radio" name="type-latin-choice" value="${face.id}" aria-label="${face.label}"><span lang="en">${face.label}</span></span>
-        <span class="type-latin-sample">纸上生风 <span lang="en">Paper &amp; ink</span><i lang="en">Fold Journal</i></span>
+        <span class="type-latin-sample">纸上生风 <span lang="en">Paper &amp; ink</span><i lang="en">155TuT</i></span>
       </label>`).join("")}</fieldset>
     <h3 class="type-subhead">中文字样对照</h3>
     <p class="type-guide">同一句分别排成标题和正文。简体覆盖按原版字库在 GB 2312 的 6,763 个汉字中逐字核对。</p>
